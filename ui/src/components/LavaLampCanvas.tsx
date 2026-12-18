@@ -3,6 +3,7 @@ import type { AudioFrame, VisualPreset } from '../types/deezer';
 import { DEFAULT_PALETTE, type Palette4 } from '../utils/colorPalette';
 import { VERTEX_SHADER, buildFragmentShader } from '../visuals/shaders';
 import { estimatePeriod } from '../visuals/tempo';
+import { RetroEngine } from '../visuals/retro';
 
 // Tempo et énergie mesurés, lus par l'app
 export interface MusicStats {
@@ -133,6 +134,20 @@ export const LavaLampCanvas = memo(function LavaLampCanvas({
         }
       }
       return scenes.get(p) ?? null;
+    };
+
+    // Moteur du fond Rétro, créé à la première utilisation
+    let retro: RetroEngine | null | undefined;
+    const getRetro = () => {
+      if (retro === undefined) {
+        try {
+          retro = new RetroEngine(gl);
+        } catch (err) {
+          console.error(err);
+          retro = null;
+        }
+      }
+      return retro;
     };
 
     const vao = gl.createVertexArray();
@@ -313,12 +328,18 @@ export const LavaLampCanvas = memo(function LavaLampCanvas({
         gl.uniform1f(loc.u_beat, beat);
         gl.uniform1fv(loc.u_bands, smoothBands);
         gl.uniform2fv(loc.u_shocks, shockArray);
+        if (scene === scenes.get('retro')) retro?.bindDisplay(scene.program);
 
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       };
 
       // Fenêtre réduite : on ne dessine pas
       if (!document.hidden) {
+        if (shownPreset === 'retro' || (fade < 1 && fadeFrom === 'retro')) {
+          getRetro()?.step(vao, canvas.width, canvas.height, now / 1000, dt, {
+            intensity: react, bass: smoothBass, kick: smoothKick, high: smoothHigh, bands: smoothBands,
+          });
+        }
         const next = getScene(shownPreset) ?? getScene('lava');
         if (fade < 1 && fadeFrom) {
           // Fondu enchaîné : ancien fond, puis nouveau par-dessus en transparence
@@ -345,6 +366,7 @@ export const LavaLampCanvas = memo(function LavaLampCanvas({
       gl.deleteBuffer(vbo);
       gl.deleteVertexArray(vao);
       for (const s of scenes.values()) if (s) gl.deleteProgram(s.program);
+      retro?.dispose();
     };
   }, [audioFrameRef, statsRef]);
 

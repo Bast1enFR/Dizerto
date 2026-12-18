@@ -22,27 +22,47 @@
 
 ## 🎨 Backgrounds · Fonds animés
 
-Ten real-time WebGL scenes that take their colors from the album cover and move with the bass, the kicks and the tempo.<br/>
-*Dix scènes WebGL en temps réel qui prennent les couleurs de la pochette et bougent avec les basses, les kicks et le tempo.*
+Sixteen real-time WebGL scenes that take their colors from the album cover and move with the bass, the kicks and the tempo.<br/>
+*Seize scènes WebGL en temps réel qui prennent les couleurs de la pochette et bougent avec les basses, les kicks et le tempo.*
+
+### 🌙 Calm · Calmes
 
 <table>
   <tr>
-    <td align="center" width="20%"><img src="docs/bg-lava.jpg" alt="Lava lamp" /><br/><b>Lava lamp</b><br/><i>Lampe à lave</i></td>
-    <td align="center" width="20%"><img src="docs/bg-aurora.jpg" alt="Northern lights" /><br/><b>Northern lights</b><br/><i>Aurore boréale</i></td>
-    <td align="center" width="20%"><img src="docs/bg-synth.jpg" alt="Synthwave" /><br/><b>Synthwave</b><br/>&nbsp;</td>
-    <td align="center" width="20%"><img src="docs/bg-ocean.jpg" alt="Night ocean" /><br/><b>Night ocean</b><br/><i>Océan de nuit</i></td>
-    <td align="center" width="20%"><img src="docs/bg-rain.jpg" alt="Rain" /><br/><b>Rain</b><br/><i>Pluie</i></td>
+    <td align="center" width="33%"><img src="docs/bg-mesh.jpg" alt="Gradient" /><br/><b>Gradient</b><br/><i>Dégradé</i></td>
+    <td align="center" width="33%"><img src="docs/bg-aurora.jpg" alt="Northern lights" /><br/><b>Northern lights</b><br/><i>Aurore boréale</i></td>
+    <td align="center" width="33%"><img src="docs/bg-bokeh.jpg" alt="Bokeh" /><br/><b>Bokeh</b><br/>&nbsp;</td>
   </tr>
   <tr>
-    <td align="center" width="20%"><img src="docs/bg-halo.jpg" alt="Halo" /><br/><b>Halo</b><br/>&nbsp;</td>
-    <td align="center" width="20%"><img src="docs/bg-bokeh.jpg" alt="Bokeh" /><br/><b>Bokeh</b><br/>&nbsp;</td>
-    <td align="center" width="20%"><img src="docs/bg-dunes.jpg" alt="Waves" /><br/><b>Waves</b><br/><i>Ondulations</i></td>
-    <td align="center" width="20%"><img src="docs/bg-mesh.jpg" alt="Gradient" /><br/><b>Gradient</b><br/><i>Dégradé</i></td>
-    <td align="center" width="20%"><img src="docs/bg-mist.jpg" alt="Mist" /><br/><b>Mist</b><br/><i>Brume</i></td>
+    <td align="center" width="33%"><img src="docs/bg-rain.jpg" alt="Rain" /><br/><b>Rain</b><br/><i>Pluie</i></td>
+    <td align="center" width="33%"><img src="docs/bg-ocean.jpg" alt="Night ocean" /><br/><b>Night ocean</b><br/><i>Océan de nuit</i></td>
+    <td align="center" width="33%"><img src="docs/bg-mist.jpg" alt="Mist" /><br/><b>Mist</b><br/><i>Brume</i></td>
   </tr>
 </table>
 
 <sub>Mist is the quiet one for the office. · <i>Brume est le fond discret pour le bureau.</i></sub>
+
+### ⚡ Energetic · Énergiques
+
+<table>
+  <tr>
+    <td align="center" width="20%"><img src="docs/bg-lava.jpg" alt="Lava lamp" /><br/><b>Lava lamp</b><br/><i>Lampe à lave</i></td>
+    <td align="center" width="20%"><img src="docs/bg-halo.jpg" alt="Halo" /><br/><b>Halo</b><br/>&nbsp;</td>
+    <td align="center" width="20%"><img src="docs/bg-dunes.jpg" alt="Waves" /><br/><b>Waves</b><br/><i>Ondulations</i></td>
+    <td align="center" width="20%"><img src="docs/bg-synth.jpg" alt="Synthwave" /><br/><b>Synthwave</b><br/>&nbsp;</td>
+    <td align="center" width="20%"><img src="docs/bg-fireworks.jpg" alt="Fireworks" /><br/><b>Fireworks</b><br/><i>Feu d'artifice</i></td>
+  </tr>
+  <tr>
+    <td align="center" width="20%"><img src="docs/bg-inferno.jpg" alt="Inferno · metal" /><br/><b>Inferno · metal</b><br/><i>Brasier · métal</i></td>
+    <td align="center" width="20%"><img src="docs/bg-storm.jpg" alt="Storm · rock" /><br/><b>Storm · rock</b><br/><i>Orage · rock</i></td>
+    <td align="center" width="20%"><img src="docs/bg-laser.jpg" alt="Laser show · electro" /><br/><b>Laser show · electro</b><br/><i>Laser show · électro</i></td>
+    <td align="center" width="20%"><img src="docs/bg-woofer.jpg" alt="Subwoofer · bass boost" /><br/><b>Subwoofer · bass boost</b><br/><i>Caisson de basses</i></td>
+    <td align="center" width="20%"><img src="docs/bg-retro.jpg" alt="Retro 2000" /><br/><b>Retro 2000</b><br/><i>Rétro 2000</i></td>
+  </tr>
+</table>
+
+<sub>Retro 2000 redraws random shapes over the previous frame, like the visualizers of 2000s media players. A new look every few seconds.<br/>
+<i>Rétro 2000 redessine des formes au hasard sur l'image précédente, comme les visus des lecteurs des années 2000. Un nouveau look toutes les quelques secondes.</i></sub>
 
 ---
 
@@ -64,7 +84,7 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
     <td><img src="docs/settings-tab.jpg" alt="Settings" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Look</b>: 10 backgrounds, reactivity, brightness</td>
+    <td align="center"><b>Look</b>: 16 backgrounds, calm or energetic</td>
     <td align="center"><b>Settings</b>: sound, language, low-end PC mode</td>
   </tr>
   <tr>
@@ -88,7 +108,7 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
 - 🎵 **Your whole Deezer library**: Flow, favorites, playlists, albums, search, queue, HiFi.
 - ✨ **Mixes made for you**: Flow moods (Chill, Motivation, Party, Focus, Melancholy) and a mix for each artist you like most.
 - 🗂 **Sort by date added**: newest or oldest first, in playlists and favorites.
-- 🌈 **10 backgrounds** that follow the music. Reactivity goes from 0 % (calm) to 250 %. The background can change by itself on each track or with the mood.
+- 🌈 **16 backgrounds** that follow the music, calm or energetic (fireworks, magma, storm, lasers, subwoofer, retro 2000s visuals). Reactivity goes from 0 % (calm) to 250 %. The background can change by itself on each track or with the mood.
 - 🎤 **Synced lyrics and karaoke**, from Deezer, then LRCLIB.
 - 🪟 **Feels like a real Windows app**: media keys, Windows media panel, tray icon with a dark menu (left or right click), mini player. It keeps playing when you close the window.
 - 🌙 **Sleep timer** with a fade-out, **resume** where you left off, **radio** from any track, **bass boost**.
@@ -127,6 +147,8 @@ dotnet run --project src/Deezerto.App -c Release
 
 **How it works:** a .NET 10 WinForms window hosts two WebView2 views: the Deezer web player, hidden, and the React interface on top. The sound is captured with WASAPI loopback, analyzed by FFT (NAudio) and sent about 60 times per second to the WebGL2 shaders.
 
+The Retro 2000 background is an original rewrite based on the behaviour described in [wmp-visualizer-re](https://github.com/lallolapalooza/wmp-visualizer-re) (MIT). No Microsoft code is used.
+
 🤖 Built by Bast1enFR with the help of [Claude](https://claude.ai) (Anthropic).
 
 ### 📜 License
@@ -146,7 +168,7 @@ Copyright © 2026 Bast1enFR.
 - 🎵 **Toute ta bibliothèque Deezer** : Flow, coups de cœur, playlists, albums, recherche, file d'attente, HiFi.
 - ✨ **Mix faits pour toi** : les humeurs du Flow (Chill, Motivation, Fête, Focus, Mélancolie) et un mix par artiste que tu aimes le plus.
 - 🗂 **Tri par date d'ajout** : récents ou anciens d'abord, dans les playlists et les coups de cœur.
-- 🌈 **10 fonds animés** qui suivent la musique. La réactivité va de 0 % (calme) à 250 %. Le fond peut changer tout seul à chaque titre ou selon l'ambiance.
+- 🌈 **16 fonds animés** qui suivent la musique, calmes ou énergiques (feu d'artifice, magma, orage, lasers, caisson de basses, visus rétro années 2000). La réactivité va de 0 % (calme) à 250 %. Le fond peut changer tout seul à chaque titre ou selon l'ambiance.
 - 🎤 **Paroles synchronisées et karaoké** : la ligne se remplit pendant le chant (Deezer, puis LRCLIB).
 - 🪟 **Une vraie app Windows** : touches multimédia, panneau média de Windows, icône dans la zone de notification avec un menu sombre (clic gauche ou droit), mini-lecteur. La musique continue quand tu fermes la fenêtre.
 - 🌙 **Minuteur de sommeil** avec baisse du volume, **reprise** là où tu t'étais arrêté, **radio** à partir d'un titre, **bass boost**.
@@ -185,6 +207,8 @@ dotnet run --project src/Deezerto.App -c Release
 `Lancer-Dizertoo.bat` compile et lance l'app en un clic. Pousser un tag `v*` publie une release via GitHub Actions.
 
 **Comment ça marche :** une fenêtre .NET 10 WinForms contient deux vues WebView2 : le lecteur web de Deezer, caché, et l'interface React par-dessus. Le son est capté en boucle WASAPI, analysé par FFT (NAudio) et envoyé environ 60 fois par seconde aux shaders WebGL2.
+
+Le fond Rétro 2000 est une réécriture originale d'après le fonctionnement décrit dans [wmp-visualizer-re](https://github.com/lallolapalooza/wmp-visualizer-re) (MIT). Aucun code Microsoft n'est utilisé.
 
 🤖 Développé par Bast1enFR avec l'aide de [Claude](https://claude.ai) (Anthropic).
 

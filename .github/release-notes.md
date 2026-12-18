@@ -1,13 +1,13 @@
 ## What's new / Nouveautés
 
-- **New name: Dizertoo.** Your settings and Deezer session move over by themselves. / **Nouveau nom : Dizertoo.** Tes réglages et ta session Deezer suivent tout seuls.
-- **Mixes made for you**: Flow moods (Chill, Motivation, Party, Focus, Melancholy) and one mix per favorite artist. / **Mix faits pour toi** : humeurs du Flow (Chill, Motivation, Fête, Focus, Mélancolie) et un mix par artiste préféré.
-- **Sort by date added** in playlists and favorites: newest or oldest first. / **Tri par date d'ajout** dans les playlists et les coups de cœur : récents ou anciens d'abord.
-- **Simpler dock**: Library, Lyrics, Look, Volume, and a ••• menu for the rest. The ✨ panel has two tabs: Look and Settings. / **Barre du bas simplifiée** : Bibliothèque, Paroles, Ambiance, Volume, et un menu ••• pour le reste. Le panneau ✨ a deux onglets : Ambiance et Réglages.
-- **Low-end PC mode** (✨ → Settings): no blur, no animations, lighter background. / **Mode PC peu puissant** (✨ → Réglages) : sans flou ni animations, fond plus léger.
-- **Tray icon**: dark menu, opens with a left or right click. / **Icône de notification** : menu sombre, s'ouvre au clic gauche ou droit.
-- **Launch animation** and smooth transitions between screens. / **Animation au lancement** et transitions entre les écrans.
-- **Faster**: the Play button reacts at once, the library no longer redraws while a track plays, long lists draw only what is on screen. / **Plus rapide** : le bouton Play réagit tout de suite, la bibliothèque ne se redessine plus pendant la lecture, les longues listes ne dessinent que ce qui est à l'écran.
+- **6 new energetic backgrounds** / **6 nouveaux fonds énergiques** :
+  - **Fireworks** — glass bead bursts, faster on the bass / **Feu d'artifice** — gerbes de perles de verre, plus nombreuses sur les basses
+  - **Inferno** — molten glass magma, for metal / **Brasier** — magma en verre en fusion, pour le métal
+  - **Storm** — lightning on every kick, for rock / **Orage** — éclairs sur chaque kick, pour le rock
+  - **Laser show** — sweeping beams and strobe, for electro / **Laser show** — faisceaux et strobo, pour l'électro
+  - **Subwoofer** — a pumping glass speaker, for bass boost / **Caisson de basses** — membrane de verre qui pompe, pour le bass boost
+  - **Retro 2000** — random shapes drawn over the previous frame, like 2000s media player visualizers / **Rétro 2000** — formes au hasard redessinées sur l'image précédente, comme les visus des lecteurs des années 2000
+- Backgrounds are grouped into **Calm** and **Energetic**; "change with the mood" picks the new ones for energetic tracks. / Les fonds sont rangés en **Calmes** et **Énergiques** ; « selon l'ambiance » choisit les nouveaux pour les morceaux énergiques.
 
 ## Download / Télécharger
 
@@ -15,7 +15,7 @@
 
 **Télécharge** `Dizertoo-…-win-x64.zip`, dézippe-le et lance `Dizertoo.exe`. Rien à installer. Il faut Windows 10 2004+ ou Windows 11, et le runtime WebView2 (déjà présent sur Windows 11).
 
-- 10 backgrounds that react to the music / 10 fonds qui réagissent à la musique
+- 16 backgrounds that react to the music / 16 fonds qui réagissent à la musique
 - Synced lyrics and karaoke / Paroles synchronisées et karaoké
 - Mini player, tray, Windows media keys / Mini-lecteur, zone de notification, touches multimédia
 - Sleep timer, resume, track radio, listening stats, bass boost / Minuteur, reprise, radio d'un titre, stats d'écoute, bass boost

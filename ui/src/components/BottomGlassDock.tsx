@@ -33,6 +33,7 @@ import type {
 } from '../types/deezer';
 import type { MusicStats } from './LavaLampCanvas';
 import { t } from '../i18n';
+import { CALM_PRESETS } from '../visuals/shaders';
 
 interface BottomGlassDockProps {
   visible: boolean;
@@ -63,6 +64,12 @@ const PRESETS: { id: VisualPreset; title: string; sub: string }[] = [
   { id: 'ocean', title: 'Océan de nuit', sub: 'Lune et houle' },
   { id: 'synth', title: 'Synthwave', sub: 'Soleil et grille rétro' },
   { id: 'mist', title: 'Brume', sub: 'Discret, pour le bureau' },
+  { id: 'fireworks', title: "Feu d'artifice", sub: 'Ça éclate sur les basses' },
+  { id: 'inferno', title: 'Brasier', sub: 'Magma en fusion, métal' },
+  { id: 'storm', title: 'Orage', sub: 'Éclairs sur les kicks, rock' },
+  { id: 'laser', title: 'Laser show', sub: 'Club, électro' },
+  { id: 'woofer', title: 'Caisson de basses', sub: 'Pour le bass boost' },
+  { id: 'retro', title: 'Rétro 2000', sub: 'Formes au hasard, comme les vieux lecteurs' },
 ];
 
 const AUTO_LABEL: Record<AutoPresetMode, string> = { off: 'Non', track: 'À chaque titre', mood: "Selon l'ambiance" };
@@ -450,8 +457,14 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                 </div>
 
                 {visualTab === 'look' && (<>
+                {[
+                  { label: t('Calmes'), list: PRESETS.filter((x) => CALM_PRESETS.includes(x.id)) },
+                  { label: t('Énergiques'), list: PRESETS.filter((x) => !CALM_PRESETS.includes(x.id)) },
+                ].map((g) => (
+                  <React.Fragment key={g.label}>
+                    <div className="popover-section">{g.label}</div>
                 <div className="preset-grid">
-                  {PRESETS.map((p) => (
+                  {g.list.map((p) => (
                     <button
                       key={p.id}
                       className={`preset-card ${visual.preset === p.id ? 'selected' : ''}`}
@@ -462,6 +475,8 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                     </button>
                   ))}
                 </div>
+                  </React.Fragment>
+                ))}
 
                 <div className="popover-row">
                   <span>{t('Réactivité audio')}</span>

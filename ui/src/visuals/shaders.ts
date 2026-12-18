@@ -2,6 +2,7 @@ import type { VisualPreset } from '../types/deezer';
 
 export const VISUAL_PRESET_IDS: VisualPreset[] = [
   'lava', 'mesh', 'halo', 'aurora', 'dunes', 'bokeh', 'rain', 'ocean', 'synth', 'mist',
+  'fireworks', 'inferno', 'storm', 'laser', 'woofer', 'retro',
 ];
 
 export const VERTEX_SHADER = `#version 300 es
@@ -656,6 +657,347 @@ vec3 scene(vec2 p, vec2 uv) {
 }
 `;
 
+
+// ---------------------------------------------------------------------------
+// FEU D'ARTIFICE : gerbes de perles de verre lumineuses, plus nombreuses sur les basses
+// ---------------------------------------------------------------------------
+const FIREWORKS = `
+vec3 glassLit(vec3 base, vec3 n, float thick) {
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+  vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  float spec = pow(max(dot(n, Hh), 0.0), 70.0);
+  float sheen = pow(max(dot(n, Hh), 0.0), 10.0);
+  vec3 c = base * (0.30 + 0.50 * diff + 0.55 * pow(1.0 - thick, 1.6));
+  return c + vec3(1.0, 0.97, 0.93) * (spec * (0.55 + u_high * 0.6 * u_intensity) + sheen * 0.06);
+}
+vec3 liquidBg(vec2 p) {
+  vec3 c = u_bg * 1.1 + mix(u_c3, u_c2, 0.4) * 0.10 * smoothstep(1.1, -1.2, p.y);
+  return c + mix(u_c1, u_c3, 0.5) * 0.18 * exp(-length(vec2(p.x * 0.6, p.y + 1.25)) * 1.6);
+}
+vec3 scene(vec2 p, vec2 uv) {
+  float react = u_intensity;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  vec3 col = liquidBg(p) * 0.8;
+  col += mix(u_c1, u_c2, 0.5) * u_kick * 0.05 * react;
+
+  for (int b = 0; b < 4; b++) {
+    float fb = float(b);
+    float per = 2.6 + hash11(fb * 3.1) * 1.0;
+    float tt = u_phase * 0.9 + fb * 1.53;
+    float cyc = floor(tt / per);
+    float age = fract(tt / per) * per;
+    float seed = fb * 17.0 + cyc * 3.7;
+    vec2 center = vec2((hash11(seed) * 2.0 - 1.0) * aspect * 0.7, 0.05 + hash11(seed + 1.3) * 0.55);
+    float hc = hash11(seed + 2.1);
+    vec3 bc = hc < 0.33 ? u_c1 : (hc < 0.66 ? u_c2 : u_c3);
+    bc = mix(bc, vec3(1.0, 0.9, 0.75), 0.2);
+    const float launch = 0.5;
+    if (age < launch) {
+      float k = age / launch;
+      vec2 d = p - vec2(center.x, mix(-1.1, center.y, 1.0 - (1.0 - k) * (1.0 - k)));
+      float tail = d.y < 0.0 && d.y > -0.25 ? exp(-abs(d.x) * 200.0) * (1.0 + d.y / 0.25) : 0.0;
+      col += bc * (exp(-length(d) * 60.0) * 1.4 + tail * 0.4);
+      continue;
+    }
+    float a = age - launch;
+    float fade = pow(1.0 - clamp(a / (per - launch), 0.0, 1.0), 1.4);
+    float R = (0.48 + 0.3 * hash11(seed + 4.0)) * (1.0 - exp(-a * 3.0)) * (1.0 + u_bass * 0.12 * react);
+    vec2 d = p - center;
+    d.y += 0.1 * a * a;
+    float dl = length(d);
+    // Halo de la gerbe
+    col += bc * exp(-dl * 3.0) * (0.12 + 0.5 * exp(-a * 5.0)) * fade;
+    // Hors de la gerbe : pas de perles à dessiner
+    if (dl > R + 0.08) continue;
+    float br = 0.032 * (1.0 - 0.35 * clamp(a / per, 0.0, 1.0));
+    const float NS = 24.0;
+    float k0 = floor(atan(d.y, d.x) / TAU * NS + 0.5);
+    for (int j = -1; j <= 1; j++) {
+      float fi = mod(k0 + float(j), NS);
+      float ang = fi / NS * TAU + (hash11(seed + fi) - 0.5) * 0.12;
+      vec2 dir = vec2(cos(ang), sin(ang));
+      vec2 q = d - dir * R * (0.85 + 0.15 * hash11(seed * 1.7 + fi));
+      float ql = length(q);
+      float tw = 0.75 + 0.25 * sin(u_time * 20.0 + fi * 2.3);
+      col += bc * exp(-ql * 30.0) * 0.4 * fade * tw * (0.8 + (u_high * 0.6 + u_kick * 0.5) * react);
+      if (ql < br) {
+        // Perle de verre : dôme éclairé
+        vec3 n = normalize(vec3(q / br, sqrt(max(1.0 - dot(q, q) / (br * br), 0.0)) + 0.001));
+        col = mix(col, glassLit(bc * 1.4, n, ql / br), smoothstep(br, br * 0.8, ql) * fade);
+      }
+    }
+  }
+  return col;
+}
+`;
+
+// ---------------------------------------------------------------------------
+// BRASIER : magma, des bulles en fusion qui jaillissent avec les basses (métal)
+// ---------------------------------------------------------------------------
+const INFERNO = `
+vec3 glassLit(vec3 base, vec3 n, float thick) {
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+  vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  float spec = pow(max(dot(n, Hh), 0.0), 70.0);
+  float sheen = pow(max(dot(n, Hh), 0.0), 10.0);
+  vec3 c = base * (0.30 + 0.50 * diff + 0.55 * pow(1.0 - thick, 1.6));
+  return c + vec3(1.0, 0.97, 0.93) * (spec * (0.55 + u_high * 0.6 * u_intensity) + sheen * 0.06);
+}
+vec3 liquidBg(vec2 p) {
+  vec3 c = u_bg * 1.1 + mix(u_c3, u_c2, 0.4) * 0.10 * smoothstep(1.1, -1.2, p.y);
+  return c + mix(u_c1, u_c3, 0.5) * 0.18 * exp(-length(vec2(p.x * 0.6, p.y + 1.25)) * 1.6);
+}
+vec4 mB[6];
+float magmaSDF(vec2 p, float t) {
+  float d = p.y + 0.72 - 0.06 * sin(p.x * 3.1 + t * 1.4) - 0.04 * sin(p.x * 7.3 - t * 2.1)
+          - bandSmooth(0.04 + abs(p.x) * 0.25) * 0.18 * u_intensity;
+  for (int i = 0; i < 6; i++) {
+    vec2 q = p - mB[i].xy;
+    q.y /= mB[i].w;
+    d = smin(d, length(q) - mB[i].z, 0.22);
+  }
+  return d;
+}
+float dome(float d, float w) {
+  float s = clamp(-d / w, 0.0, 1.0);
+  return w * sqrt(1.0 - (1.0 - s) * (1.0 - s));
+}
+vec3 scene(vec2 p, vec2 uv) {
+  float react = u_intensity;
+  float t = u_phase;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  float px = 2.0 / u_res.y;
+  p /= 1.0 + u_kick * 0.04 * react;
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float h1 = hash11(fi * 7.31 + 1.7), h2 = hash11(fi * 3.17 + 5.3), h3 = hash11(fi * 11.71 + 2.9);
+    // Jet rapide vers le haut, retombée plus lente
+    float cyc = fract(t * (0.22 + 0.12 * h2) + h3);
+    float y = -0.85 + 1.75 * (1.0 - (1.0 - cyc) * (1.0 - cyc)) * (1.0 - cyc * cyc * 0.9);
+    float x = ((fi + 0.5) / 6.0 * 2.0 - 1.0) * aspect * 0.8 + (h1 - 0.5) * 0.3;
+    float r = (0.08 + 0.07 * h3) * (1.0 + (band(0.03 + fi * 0.1) * 0.35 + u_kick * 0.15) * react);
+    mB[i] = vec4(x, y, r, 1.0 + 0.5 * (1.0 - cyc));
+  }
+  float d = magmaSDF(p, t);
+  float heat = smoothstep(0.6, -0.9, p.y);
+  vec3 hot = mix(vec3(0.32, 0.025, 0.004), vec3(0.75, 0.17, 0.015), heat);
+  hot = mix(hot, u_c1 * 0.6, 0.12);
+
+  vec3 bg = u_bg * 0.6 + vec3(0.12, 0.02, 0.01) * smoothstep(0.8, -1.0, p.y);
+  float glow = exp(-max(d, 0.0) * 4.0);
+  bg += hot * glow * (0.10 + (0.2 * u_bass + 0.35 * u_kick) * react);
+  // Braises
+  for (int i = 0; i < 10; i++) {
+    float fi = float(i);
+    float yy = mod(hash11(fi * 4.77) * 2.4 + t * (0.3 + 0.3 * hash11(fi * 9.1)), 2.4) - 1.2;
+    float xx = (hash11(fi * 1.31) * 2.0 - 1.0) * aspect + 0.1 * sin(t + fi * 2.1 + yy * 3.0);
+    bg += vec3(1.6, 0.55, 0.12) * exp(-length(p - vec2(xx, yy)) * 90.0) * smoothstep(1.2, 0.0, yy);
+  }
+  if (d > px * 2.0) return bg;
+
+  const float W = 0.16;
+  const float e = 0.004;
+  float h0 = dome(d, W);
+  vec3 n = normalize(vec3(-(dome(magmaSDF(p + vec2(e, 0.0), t), W) - h0) / e,
+                          -(dome(magmaSDF(p + vec2(0.0, e), t), W) - h0) / e, 1.0));
+  float s = clamp(-d / W, 0.0, 1.0);
+  vec3 lit = glassLit(hot, n, s);
+  lit += vec3(0.9, 0.3, 0.03) * pow(1.0 - s, 3.0) * 0.35 * (1.0 + u_kick * react);
+  return mix(bg, lit, smoothstep(px, -px, d));
+}
+`;
+
+// ---------------------------------------------------------------------------
+// ORAGE : ciel de verre fumé, éclairs sur chaque kick (rock)
+// ---------------------------------------------------------------------------
+const STORM = `
+vec3 glassLit(vec3 base, vec3 n, float thick) {
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+  vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  float spec = pow(max(dot(n, Hh), 0.0), 70.0);
+  float sheen = pow(max(dot(n, Hh), 0.0), 10.0);
+  vec3 c = base * (0.30 + 0.50 * diff + 0.55 * pow(1.0 - thick, 1.6));
+  return c + vec3(1.0, 0.97, 0.93) * (spec * (0.55 + u_high * 0.6 * u_intensity) + sheen * 0.06);
+}
+vec3 liquidBg(vec2 p) {
+  vec3 c = u_bg * 1.1 + mix(u_c3, u_c2, 0.4) * 0.10 * smoothstep(1.1, -1.2, p.y);
+  return c + mix(u_c1, u_c3, 0.5) * 0.18 * exp(-length(vec2(p.x * 0.6, p.y + 1.25)) * 1.6);
+}
+float vnoise(vec2 x) {
+  vec2 i = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+             mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+vec3 scene(vec2 p, vec2 uv) {
+  float react = u_intensity;
+  float t = u_phase;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  // Nuages : trois octaves seulement
+  vec2 cp = p * vec2(1.1, 1.8) + vec2(t * 0.12, 0.0);
+  float c = vnoise(cp) * 0.55 + vnoise(cp * 2.1 + 3.7) * 0.3 + vnoise(cp * 4.3 - t * 0.2) * 0.15;
+  vec3 col = liquidBg(p) * 0.6 + mix(u_c2, u_c3, c) * 0.16 * c * smoothstep(-0.5, 0.9, p.y);
+  float flash = min(1.5, u_kick * react);
+  col += mix(u_c1, vec3(0.8, 0.85, 1.0), 0.6) * flash * 0.3 * c * smoothstep(-0.5, 1.0, p.y);
+
+  // Éclair : calculé seulement pendant un flash
+  if (flash > 0.02) {
+    float sd = floor(u_phase * 0.9) * 3.1;
+    float x0 = (hash11(sd) * 2.0 - 1.0) * aspect * 0.75;
+    float bottom = -0.25 - hash11(sd + 2.0) * 0.6;
+    float bx = x0 + (1.1 - p.y) * 0.2 * (hash11(sd + 5.0) - 0.5);
+    float a = 0.18, f = 2.2;
+    for (int i = 0; i < 4; i++) { bx += a * (vnoise(vec2(p.y * f, sd + float(i) * 7.0)) - 0.5); a *= 0.55; f *= 2.2; }
+    float dd = abs(p.x - bx);
+    float inside = smoothstep(bottom, bottom + 0.08, p.y);
+    col += (vec3(1.6, 1.7, 2.2) * exp(-dd * 600.0) * 2.0 + mix(u_c1, vec3(0.6, 0.7, 1.0), 0.5) * exp(-dd * 24.0) * 0.4)
+         * inside * flash;
+  }
+  // Pluie fine
+  vec2 rp = vec2(p.x * 60.0 + p.y * 9.0, p.y * 4.0 + t * 8.0);
+  col += mix(u_c3, vec3(0.7, 0.8, 1.0), 0.6) * step(0.96, hash21(floor(rp))) * smoothstep(0.0, 1.0, fract(rp.y)) * 0.045;
+  // Collines en verre sombre, découpées par le spectre
+  float ground = -0.8 + 0.05 * sin(p.x * 3.0) + 0.03 * sin(p.x * 7.0 + 1.0)
+               + bandSmooth(abs(p.x) / aspect * 0.7) * 0.12 * react;
+  float gd = p.y - ground;
+  col = mix(col, u_bg * 0.25 + mix(u_c2, u_c1, 0.5) * 0.05, smoothstep(0.006, -0.006, gd));
+  col += mix(u_c1, vec3(0.8, 0.85, 1.0), 0.5) * exp(-abs(gd) * 90.0) * (0.15 + flash * 0.5);
+  return col;
+}
+`;
+
+// ---------------------------------------------------------------------------
+// LASER SHOW : faisceaux doux dans la brume, strobo sur les gros kicks (club)
+// ---------------------------------------------------------------------------
+const LASER = `
+vec3 glassLit(vec3 base, vec3 n, float thick) {
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+  vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  float spec = pow(max(dot(n, Hh), 0.0), 70.0);
+  float sheen = pow(max(dot(n, Hh), 0.0), 10.0);
+  vec3 c = base * (0.30 + 0.50 * diff + 0.55 * pow(1.0 - thick, 1.6));
+  return c + vec3(1.0, 0.97, 0.93) * (spec * (0.55 + u_high * 0.6 * u_intensity) + sheen * 0.06);
+}
+vec3 liquidBg(vec2 p) {
+  vec3 c = u_bg * 1.1 + mix(u_c3, u_c2, 0.4) * 0.10 * smoothstep(1.1, -1.2, p.y);
+  return c + mix(u_c1, u_c3, 0.5) * 0.18 * exp(-length(vec2(p.x * 0.6, p.y + 1.25)) * 1.6);
+}
+vec3 scene(vec2 p, vec2 uv) {
+  float react = u_intensity;
+  float t = u_phase;
+  float aspect = u_res.x / max(u_res.y, 1.0);
+  vec3 col = liquidBg(p) * 0.7;
+  for (int s = 0; s < 2; s++) {
+    float side = s == 0 ? 1.0 : -1.0;
+    vec2 o = vec2(-side * aspect * 0.6, -0.92);
+    vec2 d = p - o;
+    float ang = atan(d.x, d.y);
+    float r = length(d);
+    float fadeR = smoothstep(0.0, 0.08, r) * exp(-r * 0.4);
+    for (int i = 0; i < 5; i++) {
+      float fi = float(i);
+      float a = side * 0.45 + (fi - 2.0) * 0.18 + 0.45 * sin(t * 0.6 + fi * 0.5 + float(s) * 2.0) * side;
+      float dist = abs(ang - a) * r;
+      float w = 0.005 + 0.003 * r;
+      vec3 bc = i == 0 || i == 3 ? u_c1 : (i == 1 || i == 4 ? u_c2 : u_c3);
+      float amp = 0.55 + (band(0.05 + fi * 0.15) * 1.3 + u_kick * 0.7) * react;
+      col += mix(bc, vec3(1.0), 0.3) * 1.3 * (exp(-dist / w) + 0.07 * exp(-dist / (w * 7.0))) * amp * fadeR;
+    }
+    // Source : une lentille de verre qui brille
+    vec2 lq = d / 0.07;
+    float ll = length(lq);
+    if (ll < 1.0) {
+      vec3 n = normalize(vec3(lq, sqrt(1.0 - ll * ll)));
+      col = mix(col, glassLit(mix(u_c1, u_c2, 0.5) * (1.0 + u_kick * react), n, ll), smoothstep(1.0, 0.85, ll));
+    }
+  }
+  col += mix(u_c1, u_c2, 0.5) * smoothstep(0.2, -1.0, p.y) * 0.05 * (0.5 + u_bass * react);
+  col += vec3(1.0) * 0.18 * pow(u_kick, 3.0) * react;
+  return col;
+}
+`;
+
+// ---------------------------------------------------------------------------
+// CAISSON DE BASSES : membrane de verre qui pompe, ondes de choc, spectre en cercle
+// ---------------------------------------------------------------------------
+const WOOFER = `
+vec3 glassLit(vec3 base, vec3 n, float thick) {
+  vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+  vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));
+  float diff = clamp(dot(n, L), 0.0, 1.0);
+  float spec = pow(max(dot(n, Hh), 0.0), 70.0);
+  float sheen = pow(max(dot(n, Hh), 0.0), 10.0);
+  vec3 c = base * (0.30 + 0.50 * diff + 0.55 * pow(1.0 - thick, 1.6));
+  return c + vec3(1.0, 0.97, 0.93) * (spec * (0.55 + u_high * 0.6 * u_intensity) + sheen * 0.06);
+}
+vec3 liquidBg(vec2 p) {
+  vec3 c = u_bg * 1.1 + mix(u_c3, u_c2, 0.4) * 0.10 * smoothstep(1.1, -1.2, p.y);
+  return c + mix(u_c1, u_c3, 0.5) * 0.18 * exp(-length(vec2(p.x * 0.6, p.y + 1.25)) * 1.6);
+}
+vec3 scene(vec2 p, vec2 uv) {
+  float react = u_intensity;
+  float pump = 1.0 + (u_sub * 0.08 + u_kick * 0.12) * react;
+  vec2 q = p / pump;
+  float r = length(q);
+  float a = atan(q.y, q.x);
+  vec3 col = liquidBg(p) * 0.8 + mix(u_c2, u_c1, 0.5) * 0.06 * exp(-r * 1.2);
+  for (int i = 0; i < 3; i++) {
+    vec2 s = u_shocks[i];
+    col += mix(u_c1, u_c3, float(i) * 0.5) * exp(-abs(length(p) - s.x * 1.3) * 40.0) * s.y * 0.8;
+  }
+  // Spectre en cercle
+  float ang01 = abs(a) / PI;
+  float bv = bandSmooth(ang01 * 0.85 + 0.02) * 0.45 * react;
+  float bar = smoothstep(0.62, 0.63, r) * smoothstep(0.64 + bv, 0.63 + bv, r);
+  float seg = smoothstep(0.38, 0.28, abs(fract(a / TAU * 96.0) - 0.5));
+  col += mix(u_c1, u_c2, ang01) * 1.3 * bar * seg;
+  col += mix(u_c1, u_c2, ang01) * exp(-max(r - 0.63, 0.0) * 12.0) * 0.08 * step(0.6, r);
+  if (r > 0.53) return col;
+
+  // Bord en caoutchouc : tore éclairé
+  float tr = (r - 0.5) / 0.03;
+  vec3 tn = normalize(vec3(q / max(r, 1e-4) * tr, sqrt(max(1.0 - tr * tr, 0.0)) + 0.001));
+  vec3 rim = glassLit(u_bg * 0.6 + mix(u_c2, u_c1, 0.3) * 0.25, tn, abs(tr));
+  // Membrane : cône peu profond, comme du verre teinté
+  float ridges = 0.06 * sin(r * 70.0) * smoothstep(0.47, 0.2, r);
+  vec3 cn = normalize(vec3(q * (0.9 + ridges * 4.0), 1.0));
+  vec3 cone = glassLit(mix(u_c2, u_c1, 0.3) * (0.35 + 0.3 * smoothstep(0.5, 0.15, r)), cn, 0.6);
+  vec3 c = mix(cone, rim, smoothstep(0.465, 0.48, r));
+  // Cache-noyau : dôme brillant qui s'allume sur les basses
+  float cr = r / 0.17;
+  if (cr < 1.0) {
+    vec3 dn = normalize(vec3(q / 0.17, sqrt(1.0 - cr * cr)));
+    vec3 cap = glassLit(mix(u_c1, vec3(1.0), 0.15) * (0.6 + 0.9 * (u_sub + u_kick) * react), dn, cr);
+    c = mix(c, cap, smoothstep(1.0, 0.94, cr));
+  }
+  col = mix(col, c, smoothstep(0.53, 0.52, r));
+  col += u_c1 * exp(-r * 4.0) * u_kick * 0.5 * react;
+  return col;
+}
+`;
+
+// ---------------------------------------------------------------------------
+// RÉTRO : la partie affichage ; l'image elle-même est calculée par RetroEngine (retro.ts)
+// ---------------------------------------------------------------------------
+const RETRO = `
+uniform sampler2D u_fb;
+uniform vec3 u_pa;
+uniform vec3 u_pb;
+uniform vec3 u_pc;
+uniform vec3 u_pd;
+vec3 scene(vec2 p, vec2 uv) {
+  float v = texture(u_fb, uv).r;
+  vec3 c = u_pa + u_pb * cos(TAU * (u_pc * v + u_pd));
+  c = mix(c, mix(u_c2, u_c1, v), 0.2);
+  c *= smoothstep(0.0, 0.12, v);
+  return pow(max(c, 0.0), vec3(2.2)) * 1.25 + u_bg * 0.3;
+}
+`;
+
 const SCENES: Record<VisualPreset, string> = {
   lava: LAVA,
   mesh: MESH,
@@ -667,11 +1009,19 @@ const SCENES: Record<VisualPreset, string> = {
   ocean: OCEAN,
   synth: SYNTH,
   mist: MIST,
+  fireworks: FIREWORKS,
+  inferno: INFERNO,
+  storm: STORM,
+  laser: LASER,
+  woofer: WOOFER,
+  retro: RETRO,
 };
 
 // Fonds calmes ou énergiques, pour le choix automatique
 export const CALM_PRESETS: VisualPreset[] = ['mesh', 'aurora', 'bokeh', 'rain', 'ocean', 'mist'];
-export const ENERGETIC_PRESETS: VisualPreset[] = ['lava', 'halo', 'dunes', 'synth'];
+export const ENERGETIC_PRESETS: VisualPreset[] = [
+  'lava', 'halo', 'dunes', 'synth', 'fireworks', 'inferno', 'storm', 'laser', 'woofer', 'retro',
+];
 
 export function buildFragmentShader(preset: VisualPreset): string {
   return HEADER + (SCENES[preset] ?? LAVA) + MAIN;

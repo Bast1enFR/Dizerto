@@ -1,6 +1,7 @@
 export type VisualPreset =
   | 'lava' | 'mesh' | 'halo' | 'aurora' | 'dunes' | 'bokeh'
-  | 'rain' | 'ocean' | 'synth' | 'mist';
+  | 'rain' | 'ocean' | 'synth' | 'mist'
+  | 'fireworks' | 'inferno' | 'storm' | 'laser' | 'woofer' | 'retro';
 
 export type AutoHideSeconds = 0 | 5 | 10;
 
