@@ -49,7 +49,7 @@ export const TopWindowBar: React.FC<TopWindowBarProps> = ({
       <div className="top-drag-region" onMouseDown={handleMouseDown}>
         <div className="brand-pill">
           <span className="brand-dot" />
-          <span>Dizerto</span>
+          <span>Dizertoo</span>
         </div>
 
         {loggedIn && user && (

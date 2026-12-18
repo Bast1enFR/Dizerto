@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.svg" width="96" alt="Dizerto logo" />
+<img src="docs/logo.svg" width="96" alt="Dizertoo logo" />
 
-# Dizerto
+# Dizertoo
 
 **Your Deezer music, with backgrounds that dance to it.**<br/>
 *Ta musique Deezer, avec des fonds qui dansent dessus.*
@@ -16,7 +16,7 @@
 
 [English](#english) · [Français](#français)
 
-<img src="docs/hero.jpg" alt="Dizerto playing a track over the lava lamp background" width="100%" />
+<img src="docs/hero.jpg" alt="Dizertoo playing a track over the lava lamp background" width="100%" />
 
 </div>
 
@@ -82,12 +82,12 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
 
 ### ⬇ Install
 
-1. Download `Dizerto-vX.Y.Z-win-x64.zip` from the [latest release](../../releases/latest).
-2. Unzip it anywhere and run **`Dizerto.exe`**. No installer is needed.
+1. Download `Dizertoo-vX.Y.Z-win-x64.zip` from the [latest release](../../releases/latest).
+2. Unzip it anywhere and run **`Dizertoo.exe`**. No installer is needed.
 3. Click **Sign in to Deezer** and sign in on the official Deezer page. The app switches back by itself.
 
 Requirements: Windows 10 (2004+) or Windows 11, the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (already on Windows 11), and a Deezer account.
-Your session and settings stay on your PC, in `%LOCALAPPDATA%\Dizerto`.
+Your session and settings stay on your PC, in `%LOCALAPPDATA%\Dizertoo`.
 
 ### ⌨ Shortcuts
 
@@ -107,7 +107,7 @@ cd ui && pnpm install && pnpm run build && cd ..
 dotnet run --project src/Deezerto.App -c Release
 ```
 
-`Lancer-Dizerto.bat` builds and starts the app in one click. Pushing a `v*` tag publishes a release through GitHub Actions.
+`Lancer-Dizertoo.bat` builds and starts the app in one click. Pushing a `v*` tag publishes a release through GitHub Actions.
 
 **How it works:** a .NET 10 WinForms window hosts two WebView2 views: the Deezer web player, hidden, and the React interface on top. The sound is captured with WASAPI loopback, analyzed by FFT (NAudio) and sent about 60 times per second to the WebGL2 shaders.
 
@@ -115,11 +115,11 @@ dotnet run --project src/Deezerto.App -c Release
 
 ### 📜 License
 
-Dizerto is free software under the **[GNU GPL v3](LICENSE)**. You can use, study, share and modify it for free. Any copy or modified version you share must stay under GPL-3.0, include its source code and keep the original credit. Nobody can turn it into closed software.
+Dizertoo is free software under the **[GNU GPL v3](LICENSE)**. You can use, study, share and modify it for free. Any copy or modified version you share must stay under GPL-3.0, include its source code and keep the original credit. Nobody can turn it into closed software.
 
 Copyright © 2026 Bast1enFR.
 
-> Dizerto is not affiliated with, endorsed by or connected to Deezer. "Deezer" is a trademark of its owner. Dizerto runs on top of the Deezer website and may stop working if Deezer changes it.
+> Dizertoo is not affiliated with, endorsed by or connected to Deezer. "Deezer" is a trademark of its owner. Dizertoo runs on top of the Deezer website and may stop working if Deezer changes it.
 
 ---
 
@@ -138,12 +138,12 @@ Copyright © 2026 Bast1enFR.
 
 ### ⬇ Installer
 
-1. Télécharge `Dizerto-vX.Y.Z-win-x64.zip` dans la [dernière release](../../releases/latest).
-2. Dézippe-le où tu veux et lance **`Dizerto.exe`**. Rien à installer.
+1. Télécharge `Dizertoo-vX.Y.Z-win-x64.zip` dans la [dernière release](../../releases/latest).
+2. Dézippe-le où tu veux et lance **`Dizertoo.exe`**. Rien à installer.
 3. Clique sur **Se connecter à Deezer** et connecte-toi sur la page officielle de Deezer. L'app revient toute seule.
 
 Il faut Windows 10 (2004+) ou Windows 11, le [runtime WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) (déjà présent sur Windows 11) et un compte Deezer.
-Ta session et tes réglages restent sur ton PC, dans `%LOCALAPPDATA%\Dizerto`.
+Ta session et tes réglages restent sur ton PC, dans `%LOCALAPPDATA%\Dizertoo`.
 
 ### ⌨ Raccourcis
 
@@ -163,7 +163,7 @@ cd ui && pnpm install && pnpm run build && cd ..
 dotnet run --project src/Deezerto.App -c Release
 ```
 
-`Lancer-Dizerto.bat` compile et lance l'app en un clic. Pousser un tag `v*` publie une release via GitHub Actions.
+`Lancer-Dizertoo.bat` compile et lance l'app en un clic. Pousser un tag `v*` publie une release via GitHub Actions.
 
 **Comment ça marche :** une fenêtre .NET 10 WinForms contient deux vues WebView2 : le lecteur web de Deezer, caché, et l'interface React par-dessus. Le son est capté en boucle WASAPI, analysé par FFT (NAudio) et envoyé environ 60 fois par seconde aux shaders WebGL2.
 
@@ -171,8 +171,8 @@ dotnet run --project src/Deezerto.App -c Release
 
 ### 📜 Licence
 
-Dizerto est un logiciel libre sous **[licence GNU GPL v3](LICENSE)**. Tu peux l'utiliser, l'étudier, le partager et le modifier gratuitement. Toute copie ou version modifiée partagée doit rester sous GPL-3.0, avec son code source et le crédit d'origine. Personne ne peut en faire un logiciel fermé.
+Dizertoo est un logiciel libre sous **[licence GNU GPL v3](LICENSE)**. Tu peux l'utiliser, l'étudier, le partager et le modifier gratuitement. Toute copie ou version modifiée partagée doit rester sous GPL-3.0, avec son code source et le crédit d'origine. Personne ne peut en faire un logiciel fermé.
 
 Copyright © 2026 Bast1enFR.
 
-> Dizerto n'est ni affilié à Deezer, ni soutenu par Deezer. « Deezer » est une marque de son propriétaire. Dizerto passe par le site web de Deezer et peut cesser de marcher si Deezer le change.
+> Dizertoo n'est ni affilié à Deezer, ni soutenu par Deezer. « Deezer » est une marque de son propriétaire. Dizertoo passe par le site web de Deezer et peut cesser de marcher si Deezer le change.

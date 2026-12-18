@@ -66,7 +66,7 @@ public sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "Dizerto";
+        Text = "Dizertoo";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
         Size = new Size(1340, 840);
@@ -141,7 +141,7 @@ public sealed class MainForm : Form
     {
         Icon = CreateAppIcon();
         _tray.Icon = Icon;
-        _tray.Text = "Dizerto";
+        _tray.Text = "Dizertoo";
         _tray.Visible = true;
 
         var menu = new ContextMenuStrip();
@@ -165,14 +165,14 @@ public sealed class MainForm : Form
     // Textes Windows dans la langue choisie
     private void ApplyLanguage()
     {
-        _deezerReturnBtn.Text = L("← Retour à Dizerto", "← Back to Dizerto");
+        _deezerReturnBtn.Text = L("← Retour à Dizertoo", "← Back to Dizertoo");
         _deezerBarTitle.Text = L("Connecte-toi à ton compte Deezer — l'app basculera automatiquement ensuite.",
             "Sign in to your Deezer account — the app switches back by itself afterwards.");
         _trayPlay.Text = L("Lecture / Pause", "Play / Pause");
         _trayNext.Text = L("Suivant", "Next");
         _trayPrev.Text = L("Précédent", "Previous");
         _trayMini.Text = L("Mini-lecteur", "Mini player");
-        _trayShow.Text = L("Afficher Dizerto", "Show Dizerto");
+        _trayShow.Text = L("Afficher Dizertoo", "Show Dizertoo");
         _trayQuit.Text = L("Quitter", "Quit");
         if (string.IsNullOrEmpty(_trayTrack.Text) || _trayTrack.Text is "Aucun morceau" or "Nothing playing")
             _trayTrack.Text = L("Aucun morceau", "Nothing playing");
@@ -297,7 +297,7 @@ public sealed class MainForm : Form
             MessageBox.Show(
                 L($"Impossible d'initialiser WebView2 : {ex.Message}\n\nVérifie que Microsoft Edge WebView2 Runtime est installé.",
                   $"Couldn't start WebView2: {ex.Message}\n\nCheck that the Microsoft Edge WebView2 Runtime is installed."),
-                "Dizerto",
+                "Dizertoo",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }
@@ -306,11 +306,12 @@ public sealed class MainForm : Form
     private static readonly Lazy<string> _appDataDir = new(() =>
     {
         var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var dir = Path.Combine(root, "Dizerto");
-        var old = Path.Combine(root, "Deezerto");
-        // Reprend le dossier de l'ancien nom ; s'il est verrouillé, on le garde tel quel
-        if (!Directory.Exists(dir) && Directory.Exists(old))
+        var dir = Path.Combine(root, "Dizertoo");
+        // Reprend le dossier d'un ancien nom ; s'il est verrouillé, on le garde tel quel
+        foreach (var name in new[] { "Dizerto", "Deezerto" })
         {
+            var old = Path.Combine(root, name);
+            if (Directory.Exists(dir) || !Directory.Exists(old)) continue;
             try { Directory.Move(old, dir); }
             catch { return old; }
         }
@@ -512,7 +513,7 @@ public sealed class MainForm : Form
         var label = id.Length > 0 ? $"{title} — {artist}" : L("Aucun morceau", "Nothing playing");
         _trayTrack.Text = label.Length > 60 ? label[..57] + "…" : label;
         // Le texte de l'icône est limité à 63 caractères
-        var tip = id.Length > 0 ? $"{(playing ? "▶" : "⏸")} {label}" : "Dizerto";
+        var tip = id.Length > 0 ? $"{(playing ? "▶" : "⏸")} {label}" : "Dizertoo";
         _tray.Text = tip.Length > 63 ? tip[..62] : tip;
         _trayPlay.Text = playing ? "Pause" : L("Lecture", "Play");
     }
@@ -744,7 +745,7 @@ public sealed class MainForm : Form
             if (!_trayHintShown)
             {
                 _trayHintShown = true;
-                _tray.ShowBalloonTip(3000, L("Dizerto continue en fond", "Dizerto keeps playing"),
+                _tray.ShowBalloonTip(3000, L("Dizertoo continue en fond", "Dizertoo keeps playing"),
                     L("La musique continue. Clic droit sur l'icône pour Quitter.", "The music keeps going. Right-click the icon to quit."), ToolTipIcon.Info);
             }
             return;

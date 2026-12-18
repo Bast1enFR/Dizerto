@@ -23,7 +23,7 @@ const EN: Record<string, string> = {
   'Fermer': 'Close',
 
   // Accueil
-  'Bienvenue sur Dizerto': 'Welcome to Dizerto',
+  'Bienvenue sur Dizertoo': 'Welcome to Dizertoo',
   'Connecte ton compte Deezer officiel pour profiter de toute ta bibliothèque, du Flow et de la qualité HiFi dans une interface Liquid Glass avec fond animé audio-réactif.':
     'Sign in with your Deezer account to get your whole library, Flow and HiFi quality in a glass interface with a background that moves with the music.',
   'Se connecter à Deezer': 'Sign in to Deezer',

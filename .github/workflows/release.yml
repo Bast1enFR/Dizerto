@@ -30,22 +30,22 @@ jobs:
           pnpm run build
 
       - name: Publish app
-        run: dotnet publish src/Deezerto.App/Deezerto.App.csproj -c Release -r win-x64 --self-contained -o publish/Dizerto
+        run: dotnet publish src/Deezerto.App/Deezerto.App.csproj -c Release -r win-x64 --self-contained -o publish/Dizertoo
 
       - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path publish/Dizerto -DestinationPath "Dizerto-${{ github.ref_name }}-win-x64.zip"
+        run: Compress-Archive -Path publish/Dizertoo -DestinationPath "Dizertoo-${{ github.ref_name }}-win-x64.zip"
 
       - name: Create release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
-        run: gh release create "${{ github.ref_name }}" "Dizerto-${{ github.ref_name }}-win-x64.zip" --title "Dizerto ${{ github.ref_name }}" --notes-file .github/release-notes.md
+        run: gh release create "${{ github.ref_name }}" "Dizertoo-${{ github.ref_name }}-win-x64.zip" --title "Dizertoo ${{ github.ref_name }}" --notes-file .github/release-notes.md
 
       - name: Keep build
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v4
         with:
-          name: Dizerto-win-x64
-          path: publish/Dizerto
+          name: Dizertoo-win-x64
+          path: publish/Dizertoo

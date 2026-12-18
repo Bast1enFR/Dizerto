@@ -1,6 +1,6 @@
-**Download** `Dizerto-…-win-x64.zip`, unzip it and run `Dizerto.exe`. No install needed. It requires Windows 10 2004+ or Windows 11, plus the WebView2 Runtime (already on Windows 11).
+**Download** `Dizertoo-…-win-x64.zip`, unzip it and run `Dizertoo.exe`. No install needed. It requires Windows 10 2004+ or Windows 11, plus the WebView2 Runtime (already on Windows 11).
 
-**Télécharge** `Dizerto-…-win-x64.zip`, dézippe-le et lance `Dizerto.exe`. Rien à installer. Il faut Windows 10 2004+ ou Windows 11, et le runtime WebView2 (déjà présent sur Windows 11).
+**Télécharge** `Dizertoo-…-win-x64.zip`, dézippe-le et lance `Dizertoo.exe`. Rien à installer. Il faut Windows 10 2004+ ou Windows 11, et le runtime WebView2 (déjà présent sur Windows 11).
 
 - 10 backgrounds that react to the music / 10 fonds qui réagissent à la musique
 - Synced lyrics and karaoke / Paroles synchronisées et karaoké

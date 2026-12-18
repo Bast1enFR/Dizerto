@@ -26,7 +26,7 @@ export const LoginWelcomeCard: React.FC<LoginWelcomeCardProps> = ({ onConnectCli
       </div>
 
       <h1 style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>
-        {t('Bienvenue sur Dizerto')}
+        {t('Bienvenue sur Dizertoo')}
       </h1>
 
       <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.55 }}>

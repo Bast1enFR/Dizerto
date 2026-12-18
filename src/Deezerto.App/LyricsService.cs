@@ -23,7 +23,7 @@ public sealed class LyricsService
     public LyricsService()
     {
         _http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("Dizerto/1.0 (Windows Desktop)");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("Dizertoo/1.0 (Windows Desktop)");
     }
 
     // "(feat. X)", "[Remastered]", "- Radio Edit"… gênent la recherche
