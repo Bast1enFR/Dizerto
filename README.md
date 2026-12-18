@@ -111,6 +111,8 @@ dotnet run --project src/Deezerto.App -c Release
 
 **How it works:** a .NET 10 WinForms window hosts two WebView2 views: the Deezer web player, hidden, and the React interface on top. The sound is captured with WASAPI loopback, analyzed by FFT (NAudio) and sent about 60 times per second to the WebGL2 shaders.
 
+🤖 Built by Bast1enFR with the help of [Claude](https://claude.ai) (Anthropic).
+
 ### 📜 License
 
 Dizerto is free software under the **[GNU GPL v3](LICENSE)**. You can use, study, share and modify it for free. Any copy or modified version you share must stay under GPL-3.0, include its source code and keep the original credit. Nobody can turn it into closed software.
@@ -164,6 +166,8 @@ dotnet run --project src/Deezerto.App -c Release
 `Lancer-Dizerto.bat` compile et lance l'app en un clic. Pousser un tag `v*` publie une release via GitHub Actions.
 
 **Comment ça marche :** une fenêtre .NET 10 WinForms contient deux vues WebView2 : le lecteur web de Deezer, caché, et l'interface React par-dessus. Le son est capté en boucle WASAPI, analysé par FFT (NAudio) et envoyé environ 60 fois par seconde aux shaders WebGL2.
+
+🤖 Développé par Bast1enFR avec l'aide de [Claude](https://claude.ai) (Anthropic).
 
 ### 📜 Licence
 
