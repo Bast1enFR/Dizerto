@@ -1,0 +1,18 @@
+# Build .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Front
+ui/node_modules/
+ui/dist/
+ui/tsconfig.tsbuildinfo
+
+# Front compilé dans l'app (regénéré par pnpm run build)
+src/Deezerto.App/wwwroot/
+
+# Session et données locales
+WebView2Data/
+*.log
+.env
