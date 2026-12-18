@@ -7,6 +7,7 @@ import {
   MessageSquareQuote,
   Mic2,
   Moon,
+  MoreHorizontal,
   Pause,
   PictureInPicture2,
   Play,
@@ -117,8 +118,18 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
   onUpdateVisual,
   onEnterZen,
 }) => {
-  const [openPopover, setOpenPopover] = useState<'visual' | 'volume' | 'sleep' | null>(null);
+  const [openPopover, setOpenPopover] = useState<'visual' | 'volume' | 'sleep' | 'more' | null>(null);
+  const [visualTab, setVisualTab] = useState<'look' | 'settings'>('look');
   const [now, setNow] = useState(Date.now());
+  // Icône lecture/pause changée dès le clic, sans attendre Deezer
+  const [optimisticPlay, setOptimisticPlay] = useState<boolean | null>(null);
+  useEffect(() => setOptimisticPlay(null), [player.isPlaying]);
+  useEffect(() => {
+    if (optimisticPlay === null) return;
+    const id = window.setTimeout(() => setOptimisticPlay(null), 2500);
+    return () => clearTimeout(id);
+  }, [optimisticPlay]);
+  const isPlaying = optimisticPlay ?? player.isPlaying;
 
   useEffect(() => {
     if (!sleep) return;
@@ -207,13 +218,14 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
             {track ? (
               <>
                 <img
+                  key={`c-${track.id}`}
                   className="dock-cover"
                   src={track.coverSmall || track.coverLarge}
                   alt={track.title}
                   onClick={onToggleLyrics}
                   title={t('Afficher / masquer les paroles')}
                 />
-                <div className="dock-meta">
+                <div className="dock-meta" key={`m-${track.id}`}>
                   <div className="dock-title" title={track.title}>
                     {track.title}
                   </div>
@@ -266,10 +278,13 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
 
             <button
               className="play-orb"
-              onClick={() => hostBridge.send('player:toggle')}
-              title={t(player.isPlaying ? 'Pause (Espace)' : 'Lecture (Espace)')}
+              onClick={() => {
+                setOptimisticPlay(!isPlaying);
+                hostBridge.send('player:toggle');
+              }}
+              title={t(isPlaying ? 'Pause (Espace)' : 'Lecture (Espace)')}
             >
-              {player.isPlaying ? (
+              {isPlaying ? (
                 <Pause size={19} fill="currentColor" />
               ) : (
                 <Play size={19} fill="currentColor" style={{ marginLeft: 2 }} />
@@ -312,17 +327,9 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
             </button>
 
             <button
-              className={`icon-btn ${karaoke ? 'active' : ''}`}
-              onClick={onToggleKaraoke}
-              title={t('Mode karaoké (K)')}
-            >
-              <Mic2 size={17} />
-            </button>
-
-            <button
               className={`icon-btn ${openPopover === 'visual' ? 'active' : ''}`}
               onClick={() => setOpenPopover(openPopover === 'visual' ? null : 'visual')}
-              title={t('Style du fond animé & réglages')}
+              title={t('Ambiance et réglages')}
             >
               <Sparkles size={17} />
             </button>
@@ -336,36 +343,37 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
             </button>
 
             <button
-              className={`icon-btn ${openPopover === 'sleep' || sleep ? 'active' : ''}`}
-              onClick={() => setOpenPopover(openPopover === 'sleep' ? null : 'sleep')}
-              title={sleep ? t('Arrêt : {s}', { s: sleepLabel(sleep, now) }) : t('Minuteur de sommeil')}
+              className={`icon-btn ${openPopover === 'more' || openPopover === 'sleep' || karaoke || sleep ? 'active' : ''}`}
+              onClick={() => setOpenPopover(openPopover === 'more' ? null : 'more')}
+              title={t('Plus')}
             >
-              <Moon size={17} />
+              <MoreHorizontal size={17} />
             </button>
 
-            <button className="icon-btn" onClick={onOpenStats} title={t('Mes écoutes')}>
-              <BarChart3 size={17} />
-            </button>
-
-            <button
-              className="icon-btn"
-              onClick={() => hostBridge.send('window:mini', { on: true })}
-              title={t('Mini-lecteur')}
-            >
-              <PictureInPicture2 size={17} />
-            </button>
-
-            <button
-              className="zen-btn"
-              onClick={() => {
-                setOpenPopover(null);
-                onEnterZen();
-              }}
-              title={t('Tout cacher pour admirer le fond animé (Z)')}
-            >
-              <EyeOff size={14} />
-              <span>{t('Cacher')}</span>
-            </button>
+            {openPopover === 'more' && (
+              <div className="dock-popover liquid-glass-popover" style={{ width: 240, gap: 2, padding: 8 }}>
+                <button className={`nav-item ${karaoke ? 'active' : ''}`} onClick={onToggleKaraoke}>
+                  <Mic2 size={16} />
+                  <span>{t('Mode karaoké (K)')}</span>
+                </button>
+                <button className={`nav-item ${sleep ? 'active' : ''}`} onClick={() => setOpenPopover('sleep')}>
+                  <Moon size={16} />
+                  <span>{sleep ? t('Arrêt : {s}', { s: sleepLabel(sleep, now) }) : t('Minuteur de sommeil')}</span>
+                </button>
+                <button className="nav-item" onClick={() => { setOpenPopover(null); onOpenStats(); }}>
+                  <BarChart3 size={16} />
+                  <span>{t('Mes écoutes')}</span>
+                </button>
+                <button className="nav-item" onClick={() => { setOpenPopover(null); hostBridge.send('window:mini', { on: true }); }}>
+                  <PictureInPicture2 size={16} />
+                  <span>{t('Mini-lecteur')}</span>
+                </button>
+                <button className="nav-item" onClick={() => { setOpenPopover(null); onEnterZen(); }}>
+                  <EyeOff size={16} />
+                  <span>{t('Tout cacher (Z)')}</span>
+                </button>
+              </div>
+            )}
 
             {openPopover === 'volume' && (
               <div className="dock-popover liquid-glass-popover" style={{ width: 220 }}>
@@ -429,7 +437,19 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
 
             {openPopover === 'visual' && (
               <div className="dock-popover liquid-glass-popover">
-                <div style={{ fontSize: 13, fontWeight: 800 }}>{t('Ambiance visuelle')}</div>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button className={`pill-btn ${visualTab === 'look' ? 'on' : ''}`} onClick={() => setVisualTab('look')}>
+                    {t('Ambiance')}
+                  </button>
+                  <button className={`pill-btn ${visualTab === 'settings' ? 'on' : ''}`} onClick={() => setVisualTab('settings')}>
+                    {t('Réglages')}
+                  </button>
+                  <span style={{ marginLeft: 'auto', fontSize: 12, alignSelf: 'center' }}>
+                    <TempoLabel statsRef={statsRef} />
+                  </span>
+                </div>
+
+                {visualTab === 'look' && (<>
                 <div className="preset-grid">
                   {PRESETS.map((p) => (
                     <button
@@ -482,6 +502,9 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                   </button>
                 </div>
 
+                </>)}
+
+                {visualTab === 'settings' && (<>
                 <div className="popover-row">
                   <span>{t('Économie (30 i/s)')}</span>
                   <button className="pill-btn" onClick={() => onUpdateVisual({ eco: ECO_NEXT[visual.eco] })}>
@@ -490,17 +513,10 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                 </div>
 
                 <div className="popover-row">
-                  <span>{t('Tempo détecté')}</span>
-                  <TempoLabel statsRef={statsRef} />
-                </div>
-
-                <div className="popover-section">{t('Son')}</div>
-                <div className="popover-row">
                   <span>{t('Bass boost')}</span>
                   <Toggle on={visual.bassBoost} onClick={() => onUpdateVisual({ bassBoost: !visual.bassBoost })} />
                 </div>
 
-                <div className="popover-section">{t('Affichage')}</div>
                 <div className="popover-row">
                   <span>{t('Langue')}</span>
                   <button className="pill-btn" onClick={() => onUpdateVisual({ language: visual.language === 'fr' ? 'en' : 'fr' })}>
@@ -518,6 +534,11 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                 </div>
 
                 <div className="popover-row">
+                  <span>{t('Mode PC peu puissant')}</span>
+                  <Toggle on={visual.lowSpec} onClick={() => onUpdateVisual({ lowSpec: !visual.lowSpec })} />
+                </div>
+
+                <div className="popover-row">
                   <span>{t('Fermer = continuer en fond')}</span>
                   <Toggle on={visual.closeToTray} onClick={() => onUpdateVisual({ closeToTray: !visual.closeToTray })} />
                 </div>
@@ -528,6 +549,7 @@ export const BottomGlassDock: React.FC<BottomGlassDockProps> = ({
                     {visual.autoHideSeconds === 0 ? t('Désactivé') : `${visual.autoHideSeconds} s`}
                   </button>
                 </div>
+                </>)}
               </div>
             )}
           </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { memo, useEffect, useRef } from 'react';
 import type { AudioFrame, VisualPreset } from '../types/deezer';
 import { DEFAULT_PALETTE, type Palette4 } from '../utils/colorPalette';
 import { VERTEX_SHADER, buildFragmentShader } from '../visuals/shaders';
@@ -16,6 +16,7 @@ interface LavaLampCanvasProps {
   intensity: number;
   brightness: number;
   eco: boolean;
+  low?: boolean;
   audioFrameRef: React.MutableRefObject<AudioFrame>;
   statsRef: React.MutableRefObject<MusicStats>;
   isPlaying: boolean;
@@ -69,23 +70,26 @@ function createScene(gl: WebGL2RenderingContext, preset: VisualPreset): Scene {
 // Les shaders travaillent en lumière linéaire
 const toLinear = (c: number) => Math.pow(Math.max(0, c), 2.2);
 
-export const LavaLampCanvas: React.FC<LavaLampCanvasProps> = ({
+export const LavaLampCanvas = memo(function LavaLampCanvas({
   palette,
   preset,
   intensity,
   brightness,
   eco,
+  low = false,
   audioFrameRef,
   statsRef,
   isPlaying,
-}) => {
+}: LavaLampCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const ecoRef = useRef(eco);
+  const lowRef = useRef(low);
 
   useEffect(() => {
     ecoRef.current = eco;
+    lowRef.current = low;
     window.dispatchEvent(new Event('resize'));
-  }, [eco]);
+  }, [eco, low]);
   const targetPaletteRef = useRef<Palette4>(DEFAULT_PALETTE);
   const presetRef = useRef<VisualPreset>(preset);
   const intensityRef = useRef<number>(intensity);
@@ -175,7 +179,7 @@ export const LavaLampCanvas: React.FC<LavaLampCanvasProps> = ({
     let animId = 0;
 
     const resize = () => {
-      const dpr = ecoRef.current ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = lowRef.current ? 0.5 : ecoRef.current ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.75);
       const w = Math.max(1, Math.floor(window.innerWidth * dpr));
       const h = Math.max(1, Math.floor(window.innerHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -195,8 +199,9 @@ export const LavaLampCanvas: React.FC<LavaLampCanvasProps> = ({
     let energy = 0;
 
     const frameLoop = (now: number) => {
-      // Mode économie : 30 images par seconde
-      if (ecoRef.current && now - lastTime < 31) {
+      // Économie : 30 images par seconde, PC peu puissant : 20
+      const minGap = lowRef.current ? 49 : ecoRef.current ? 31 : 0;
+      if (minGap && now - lastTime < minGap) {
         animId = requestAnimationFrame(frameLoop);
         return;
       }
@@ -358,4 +363,4 @@ export const LavaLampCanvas: React.FC<LavaLampCanvasProps> = ({
       }}
     />
   );
-};
+});

@@ -16,7 +16,7 @@
 
 [English](#english) · [Français](#français)
 
-<img src="docs/hero.jpg" alt="Dizertoo playing a track over the lava lamp background" width="100%" />
+<img src="docs/hero.jpg" alt="Dizertoo playing a track over the Synthwave background" width="100%" />
 
 </div>
 
@@ -55,12 +55,28 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/karaoke.jpg" alt="Karaoke mode" /></td>
-    <td width="50%"><img src="docs/settings.jpg" alt="Background settings" /></td>
+    <td width="50%"><img src="docs/mixes.jpg" alt="Mixes made for you" /></td>
+    <td width="50%"><img src="docs/sort.jpg" alt="Sort a playlist by date added" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Mixes made for you</b>: Flow moods and one mix per favorite artist</td>
+    <td align="center"><b>Sort</b>: playlists and favorites by date added</td>
+  </tr>
+  <tr>
+    <td><img src="docs/settings.jpg" alt="Background picker" /></td>
+    <td><img src="docs/settings-tab.jpg" alt="Settings" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Look</b>: 10 backgrounds, reactivity, brightness</td>
+    <td align="center"><b>Settings</b>: sound, language, low-end PC mode</td>
+  </tr>
+  <tr>
+    <td><img src="docs/karaoke.jpg" alt="Karaoke mode" /></td>
+    <td><img src="docs/more.jpg" alt="More menu" /></td>
   </tr>
   <tr>
     <td align="center"><b>Karaoke</b>: synced lyrics fill up as they are sung</td>
-    <td align="center"><b>Settings</b>: background, reactivity, sound, language</td>
+    <td align="center"><b>One tidy dock</b>: the extras live in the ••• menu</td>
   </tr>
   <tr>
     <td><img src="docs/stats.jpg" alt="Listening stats" /></td>
@@ -73,11 +89,14 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
 </table>
 
 - 🎵 **Your whole Deezer library**: Flow, favorites, playlists, albums, search, queue, HiFi.
+- ✨ **Mixes made for you**: Flow moods (Chill, Motivation, Party, Focus, Melancholy) and a mix for each artist you like most.
+- 🗂 **Sort by date added**: newest or oldest first, in playlists and favorites.
 - 🌈 **10 backgrounds** that follow the music. Reactivity goes from 0 % (calm) to 250 %. The background can change by itself on each track or with the mood.
 - 🎤 **Synced lyrics and karaoke**, from Deezer, then LRCLIB.
-- 🪟 **Feels like a real Windows app**: media keys, Windows media panel, tray icon, mini player. It keeps playing when you close the window.
+- 🪟 **Feels like a real Windows app**: media keys, Windows media panel, tray icon with a dark menu (left or right click), mini player. It keeps playing when you close the window.
 - 🌙 **Sleep timer** with a fade-out, **resume** where you left off, **radio** from any track, **bass boost**.
 - 🔋 **Office-friendly**: power saving at 30 fps on battery, a quiet background, adjustable brightness.
+- 🐢 **Low-end PC mode**: no blur, no animations, a lighter background (✨ → Settings).
 - 🇬🇧 🇫🇷 **English and French** interface.
 
 ### ⬇ Install
@@ -128,13 +147,16 @@ Copyright © 2026 Bast1enFR.
 ### ✨ En bref
 
 - 🎵 **Toute ta bibliothèque Deezer** : Flow, coups de cœur, playlists, albums, recherche, file d'attente, HiFi.
+- ✨ **Mix faits pour toi** : les humeurs du Flow (Chill, Motivation, Fête, Focus, Mélancolie) et un mix par artiste que tu aimes le plus.
+- 🗂 **Tri par date d'ajout** : récents ou anciens d'abord, dans les playlists et les coups de cœur.
 - 🌈 **10 fonds animés** qui suivent la musique. La réactivité va de 0 % (calme) à 250 %. Le fond peut changer tout seul à chaque titre ou selon l'ambiance.
 - 🎤 **Paroles synchronisées et karaoké** : la ligne se remplit pendant le chant (Deezer, puis LRCLIB).
-- 🪟 **Une vraie app Windows** : touches multimédia, panneau média de Windows, icône dans la zone de notification, mini-lecteur. La musique continue quand tu fermes la fenêtre.
+- 🪟 **Une vraie app Windows** : touches multimédia, panneau média de Windows, icône dans la zone de notification avec un menu sombre (clic gauche ou droit), mini-lecteur. La musique continue quand tu fermes la fenêtre.
 - 🌙 **Minuteur de sommeil** avec baisse du volume, **reprise** là où tu t'étais arrêté, **radio** à partir d'un titre, **bass boost**.
 - 📊 **Mes écoutes** : temps d'écoute, artistes et titres du mois, écoutés récemment.
 - 🔋 **Pensé pour le bureau** : mode économie à 30 i/s sur batterie, fond discret, luminosité réglable.
-- 🇫🇷 🇬🇧 Interface **en français ou en anglais** (menu ✨ → Affichage → Langue).
+- 🐢 **Mode PC peu puissant** : sans flou ni animations, avec un fond plus léger (✨ → Réglages).
+- 🇫🇷 🇬🇧 Interface **en français ou en anglais** (menu ✨ → Réglages → Langue).
 
 ### ⬇ Installer
 

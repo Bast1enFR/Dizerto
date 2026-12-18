@@ -8,6 +8,12 @@ import { LyricsOverlay } from './components/LyricsOverlay';
 import { MiniPlayer } from './components/MiniPlayer';
 import { StatsPanel } from './components/StatsPanel';
 import { TopWindowBar } from './components/TopWindowBar';
+
+function sameTracks(a: Track[] | undefined, b: Track[] | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((t, i) => t.id === b[i].id && t.liked === b[i].liked);
+}
 import type { MusicStats } from './components/LavaLampCanvas';
 import { addHistory } from './utils/history';
 import type {
@@ -26,6 +32,7 @@ import type {
 } from './types/deezer';
 import { DEFAULT_PALETTE, extractPaletteFromCover, type Palette4 } from './utils/colorPalette';
 import { setLanguage, SYSTEM_LANGUAGE, t } from './i18n';
+import { Music2 } from 'lucide-react';
 import { CALM_PRESETS, ENERGETIC_PRESETS, VISUAL_PRESET_IDS } from './visuals/shaders';
 
 const RESUME_KEY = 'deezerto.resume.v1';
@@ -52,6 +59,7 @@ const DEFAULT_VISUAL: VisualSettings = {
   showLyricsInZen: false,
   collapseOnPlay: true,
   autoHideSeconds: 0,
+  lowSpec: false,
 };
 
 function loadVisualSettings(): VisualSettings {
@@ -173,7 +181,10 @@ export function App() {
           setUser(msg.user ?? null);
           break;
         case 'player:state':
-          setPlayer(msg.state);
+          // Garde la même file si rien n'a changé, pour ne pas redessiner la bibliothèque
+          setPlayer((prev) =>
+            sameTracks(prev.queue, msg.state.queue) ? { ...msg.state, queue: prev.queue } : msg.state
+          );
           break;
         case 'audio:frame':
           audioFrameRef.current = msg.frame;
@@ -253,7 +264,7 @@ export function App() {
 
   // Smooth local position interpolation while playing
   useEffect(() => {
-    if (!player.isPlaying) return;
+    if (!player.isPlaying || visual.lowSpec) return;
     const id = window.setInterval(() => {
       setPlayer((prev) => {
         if (!prev.isPlaying) return prev;
@@ -265,7 +276,14 @@ export function App() {
       });
     }, 100);
     return () => clearInterval(id);
-  }, [player.isPlaying]);
+  }, [player.isPlaying, visual.lowSpec]);
+
+  // Écran de lancement, retiré après son animation
+  const [splash, setSplash] = useState(true);
+  useEffect(() => {
+    const id = window.setTimeout(() => setSplash(false), 1400);
+    return () => clearTimeout(id);
+  }, []);
 
   const visualRef = useRef(visual);
   visualRef.current = visual;
@@ -558,13 +576,14 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isZenMode, libraryOpen, player.duration, player.position, statsOpen, karaoke, toggleKaraoke]);
 
-  const handleAfterPlayAction = () => {
+  const handleAfterPlayAction = useCallback(() => {
     if (visual.collapseOnPlay) {
       window.setTimeout(() => {
         setLibraryOpen(false);
       }, 240);
     }
-  };
+  }, [visual.collapseOnPlay]);
+  const closeLibrary = useCallback(() => setLibraryOpen(false), []);
 
   const uiHidden = isZenMode || autoHidden;
   const showTopBar = !uiHidden;
@@ -586,6 +605,7 @@ export function App() {
       intensity={visual.intensity}
       brightness={visual.brightness}
       eco={eco}
+      low={visual.lowSpec}
       audioFrameRef={audioFrameRef}
       statsRef={statsRef}
       isPlaying={player.isPlaying}
@@ -594,7 +614,10 @@ export function App() {
 
   if (isMini) {
     return (
-      <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
+      <div
+        className={`view-in ${visual.lowSpec ? 'low-spec' : ''}`}
+        style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}
+      >
         {canvas}
         <MiniPlayer player={player} />
       </div>
@@ -615,8 +638,20 @@ export function App() {
   };
 
   return (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
+    <div
+      className={visual.lowSpec ? 'low-spec' : ''}
+      style={{ width: '100vw', height: '100vh', position: 'relative' }}
+    >
       {canvas}
+
+      {splash && !visual.lowSpec && (
+        <div className="app-splash">
+          <div className="app-splash-logo">
+            <Music2 size={46} />
+          </div>
+          <div className="app-splash-name">Dizertoo</div>
+        </div>
+      )}
 
       {!isMaximized && !isFullscreen &&
         (['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'] as const).map((edge) => (
@@ -712,7 +747,7 @@ export function App() {
           open={showLibrary}
           activeTab={activeTab}
           onChangeTab={setActiveTab}
-          onClose={() => setLibraryOpen(false)}
+          onClose={closeLibrary}
           favorites={favorites}
           playlists={playlists}
           albums={albums}

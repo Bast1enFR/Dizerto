@@ -99,6 +99,7 @@ public static class DeezerBridgeScript
       coverLarge: coverUrl(md5, 1000),
       liked: likedSet.has(id),
       quality: s.FILESIZE_FLAC && Number(s.FILESIZE_FLAC) > 0 ? 'FLAC' : 'HQ',
+      addedAt: Number(s.DATE_ADD || 0),
     };
   };
 
@@ -154,17 +155,20 @@ public static class DeezerBridgeScript
     }
   }
 
-  async function fetchFavorites() {
+  let favNb = 250;
+  async function fetchFavorites(nb = favNb) {
     if (!lovedPlaylistId) return;
+    favNb = nb;
     const resp = await gwCall('playlist.getSongs', {
       playlist_id: lovedPlaylistId,
-      nb: 250,
+      nb,
       start: 0,
     });
     const raw = resp?.results?.data || [];
     likedSet = new Set(raw.map((s) => String(s.SNG_ID)));
     const tracks = raw.map(mapRawSong).filter(Boolean);
     postToHost({ type: 'library:favorites', tracks });
+    emitMixes(raw);
   }
 
   async function fetchPlaylists() {
@@ -204,22 +208,52 @@ public static class DeezerBridgeScript
     postToHost({ type: 'library:albums', albums });
   }
 
-  function emitDefaultMixes() {
+  // Humeurs du Flow Deezer (config_id de radio.getUserRadio)
+  const FLOW_MOODS = [
+    { id: 'chill', title: 'Flow Chill', subtitle: 'Calme, pour la lampe à lave', accent: 'linear-gradient(135deg, rgba(139,92,246,0.5), rgba(236,72,153,0.5))' },
+    { id: 'motivation', title: 'Flow Motivation', subtitle: 'De l\'énergie', accent: 'linear-gradient(135deg, rgba(249,115,22,0.5), rgba(239,68,68,0.5))' },
+    { id: 'party', title: 'Flow Fête', subtitle: 'Pour danser', accent: 'linear-gradient(135deg, rgba(236,72,153,0.5), rgba(234,179,8,0.5))' },
+    { id: 'focus', title: 'Flow Focus', subtitle: 'Pour se concentrer', accent: 'linear-gradient(135deg, rgba(16,185,129,0.5), rgba(59,130,246,0.5))' },
+    { id: 'melancholy', title: 'Flow Mélancolie', subtitle: 'Doux et triste', accent: 'linear-gradient(135deg, rgba(59,130,246,0.5), rgba(100,116,139,0.5))' },
+  ];
+
+  // Flow, humeurs, puis un mix par artiste le plus présent dans les coups de cœur
+  function emitMixes(favRaw = []) {
+    const byArtist = new Map();
+    for (const s of favRaw) {
+      const a = String(s?.ART_ID || '');
+      if (!a) continue;
+      const e = byArtist.get(a);
+      if (e) e.n++; else byArtist.set(a, { n: 1, s });
+    }
+    const artistMixes = [...byArtist.values()]
+      .filter((e) => e.n >= 2)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 8)
+      .map(({ s }) => ({
+        id: String(s.SNG_ID),
+        title: `Mix ${s.ART_NAME || ''}`.trim(),
+        subtitle: 'Fait à partir de tes coups de cœur',
+        type: 'radio',
+        cover: coverUrl(s.ALB_PICTURE || '', 500),
+      }));
     postToHost({
       type: 'library:mixes',
       mixes: [
         { id: 'flow', title: 'Mon Flow', subtitle: 'Lecture infinie personnalisée', type: 'flow' },
-        { id: 'discovery', title: 'Découvertes', subtitle: 'Nouveautés selon tes goûts', type: 'mix', accent: 'linear-gradient(135deg, rgba(16,185,129,0.5), rgba(59,130,246,0.5))' },
-        { id: 'chill', title: 'Chill & Ambiance', subtitle: 'Pour admirer la lampe à lave', type: 'mix', accent: 'linear-gradient(135deg, rgba(139,92,246,0.5), rgba(236,72,153,0.5))' },
+        ...FLOW_MOODS.map((m) => ({ ...m, type: 'mix' })),
+        ...artistMixes,
       ],
     });
   }
 
+  let fullFavTimer = 0;
   async function bootstrapLibrary() {
-    emitDefaultMixes();
-    try { await fetchFavorites(); } catch (_) {}
-    try { await fetchPlaylists(); } catch (_) {}
-    try { await fetchAlbums(); } catch (_) {}
+    emitMixes();
+    await Promise.all([fetchFavorites(), fetchPlaylists(), fetchAlbums()].map((pr) => pr.catch(() => {})));
+    // Le reste des coups de cœur plus tard, pour ne pas freiner le début de la lecture
+    clearTimeout(fullFavTimer);
+    fullFavTimer = setTimeout(() => fetchFavorites(1000).catch(() => {}), 20000);
   }
 
   async function ensureRawSongs(trackIds) {
@@ -335,7 +369,7 @@ public static class DeezerBridgeScript
       case 'deezer:getPlaylistTracks': {
         const resp = await gwCall('playlist.getSongs', {
           playlist_id: String(cmd.playlistId),
-          nb: 300,
+          nb: 1000,
           start: 0,
         });
         const tracks = (resp?.results?.data || []).map(mapRawSong).filter(Boolean);
@@ -391,9 +425,17 @@ public static class DeezerBridgeScript
 
       case 'deezer:playFlow':
       case 'deezer:playMix': {
+        if (cmd.mixType === 'radio') {
+          await handleCommand({ type: 'deezer:radioFromTrack', trackId: cmd.mixId });
+          break;
+        }
+        const configId = cmd.type === 'deezer:playMix' && cmd.mixId ? String(cmd.mixId) : 'default';
         let played = false;
         try {
-          const resp = await gwCall('radio.getUserRadio', { user_id: userId, config_id: 'default' });
+          let resp = await gwCall('radio.getUserRadio', { user_id: userId, config_id: configId });
+          if (!(resp?.results?.data || []).length && configId !== 'default') {
+            resp = await gwCall('radio.getUserRadio', { user_id: userId, config_id: 'default' });
+          }
           const rawList = resp?.results?.data || [];
           if (rawList.length > 0 && p?.play) {
             rawList.forEach((s) => s?.SNG_ID && rawSongsCache.set(String(s.SNG_ID), s));
@@ -498,7 +540,7 @@ public static class DeezerBridgeScript
   }
 
   window.__deezertoHandleCommand = (cmd) => {
-    Promise.resolve(handleCommand(cmd)).catch(() => {});
+    Promise.resolve(handleCommand(cmd)).catch(() => {}).finally(() => setTimeout(pushState, 30));
   };
 
   // Poll auth status until logged in, then bootstrap
@@ -517,8 +559,8 @@ public static class DeezerBridgeScript
   let missingSince = 0;
   let missingWarned = false;
 
-  // Player telemetry @ 4Hz
-  setInterval(() => {
+  // État du lecteur : 4 fois par seconde, et tout de suite quand l'audio démarre ou s'arrête
+  function pushState() {
     const p = getPlayer();
     if (!p) {
       if (isLoggedIn) {
@@ -561,7 +603,10 @@ public static class DeezerBridgeScript
         },
       });
     } catch (_) {}
-  }, 250);
+  }
+  setInterval(pushState, 250);
+  ['playing', 'pause', 'ended', 'seeked'].forEach((ev) =>
+    document.addEventListener(ev, () => setTimeout(pushState, 0), true));
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSessionLoop);

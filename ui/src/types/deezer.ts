@@ -26,6 +26,7 @@ export interface Track {
   coverLarge: string;
   liked?: boolean;
   quality?: 'FLAC' | 'HQ' | 'STD';
+  addedAt?: number; // unix, date d'ajout dans la playlist
 }
 
 export interface PlaylistSummary {
@@ -106,6 +107,7 @@ export interface VisualSettings {
   showLyricsInZen: boolean;
   collapseOnPlay: boolean;
   autoHideSeconds: AutoHideSeconds;
+  lowSpec: boolean; // PC peu puissant : moins d'effets
 }
 
 export type SleepTimer =

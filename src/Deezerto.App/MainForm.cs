@@ -144,7 +144,7 @@ public sealed class MainForm : Form
         _tray.Text = "Dizertoo";
         _tray.Visible = true;
 
-        var menu = new ContextMenuStrip();
+        var menu = new GlassTrayMenu();
         menu.Items.Add(_trayTrack);
         menu.Items.Add(new ToolStripSeparator());
         _trayPlay.Click += (_, _) => ForwardCommandToDeezer("{\"type\":\"player:toggle\"}");
@@ -158,6 +158,13 @@ public sealed class MainForm : Form
         ApplyLanguage();
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => ShowFromTray();
+        // Clic gauche : ouvre le même menu que le clic droit
+        _tray.MouseUp += (_, e) =>
+        {
+            if (e.Button == MouseButtons.Left)
+                typeof(NotifyIcon).GetMethod("ShowContextMenu",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.Invoke(_tray, null);
+        };
     }
 
     private string L(string fr, string en) => _en ? en : fr;

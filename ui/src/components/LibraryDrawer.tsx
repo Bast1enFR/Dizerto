@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { memo, useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ChevronDown,
   Disc3,
   Heart,
   ListMusic,
@@ -43,6 +44,15 @@ interface LibraryDrawerProps {
   onAfterPlayAction: () => void;
 }
 
+type SortMode = 'default' | 'recent' | 'oldest';
+
+// Tri par date d'ajout ; garde l'ordre d'origine à date égale
+function sortTracks(tracks: Track[], mode: SortMode): Track[] {
+  if (mode === 'default') return tracks;
+  const dir = mode === 'recent' ? -1 : 1;
+  return [...tracks].sort((a, b) => dir * ((a.addedAt ?? 0) - (b.addedAt ?? 0)));
+}
+
 function fmtDur(sec: number): string {
   if (!sec || sec < 0) return '--:--';
   const m = Math.floor(sec / 60);
@@ -50,7 +60,7 @@ function fmtDur(sec: number): string {
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
-export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
+export const LibraryDrawer = memo(function LibraryDrawer({
   open,
   activeTab,
   onChangeTab,
@@ -69,9 +79,47 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
   onSelectPlaylist,
   onSelectAlbum,
   onAfterPlayAction,
-}) => {
+}: LibraryDrawerProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [localFilter, setLocalFilter] = useState('');
+  const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [sortOpen, setSortOpen] = useState(false);
+
+  const SORT_LABELS: Record<SortMode, string> = {
+    default: t('Ordre de la playlist'),
+    recent: t('Ajouts récents'),
+    oldest: t('Ajouts anciens'),
+  };
+
+  const sortSelect = (
+    <div className="sort-menu" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setSortOpen(false)}>
+      <button
+        className={`pill-btn ${sortMode !== 'default' ? 'on' : ''}`}
+        style={{ height: 40, padding: '0 14px' }}
+        onClick={() => setSortOpen(!sortOpen)}
+        title={t('Trier')}
+      >
+        <span>{SORT_LABELS[sortMode]}</span>
+        <ChevronDown size={14} />
+      </button>
+      {sortOpen && (
+        <div className="sort-menu-list liquid-glass-popover">
+          {(Object.keys(SORT_LABELS) as SortMode[]).map((m) => (
+            <button
+              key={m}
+              className={`nav-item ${sortMode === m ? 'active' : ''}`}
+              onClick={() => {
+                setSortMode(m);
+                setSortOpen(false);
+              }}
+            >
+              {SORT_LABELS[m]}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   const handlePlayTracks = (tracks: Track[], index: number) => {
     if (tracks.length === 0) return;
@@ -110,14 +158,21 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
 
   const filteredFavorites = useMemo(() => {
     const q = localFilter.trim().toLowerCase();
-    if (!q) return favorites;
-    return favorites.filter(
-      (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.artist.toLowerCase().includes(q) ||
-        t.album.toLowerCase().includes(q)
-    );
-  }, [favorites, localFilter]);
+    const list = !q
+      ? favorites
+      : favorites.filter(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.artist.toLowerCase().includes(q) ||
+            t.album.toLowerCase().includes(q)
+        );
+    return sortTracks(list, sortMode);
+  }, [favorites, localFilter, sortMode]);
+
+  const sortedPlaylistTracks = useMemo(
+    () => sortTracks(selectedPlaylistTracks, sortMode),
+    [selectedPlaylistTracks, sortMode]
+  );
 
   const renderTrackList = (tracks: Track[], emptyText: string) => {
     if (tracks.length === 0) {
@@ -283,7 +338,11 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
           </button>
         </div>
 
-        <div className="glass-scroll" style={{ flex: 1, paddingRight: 4 }}>
+        <div
+          key={`${activeTab}-${selectedPlaylist?.id ?? ''}-${selectedAlbum?.id ?? ''}`}
+          className="glass-scroll view-in"
+          style={{ flex: 1, paddingRight: 4 }}
+        >
           {activeTab === 'flow' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <div className="flow-hero">
@@ -309,7 +368,7 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
                       marginBottom: 10,
                     }}
                   >
-                    {t('Mix & Radios rapides')}
+                    {t('Mix faits pour toi')}
                   </div>
                   <div className="cards-grid">
                     {mixes.map((m) => (
@@ -338,8 +397,8 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
                             <Sparkles size={32} />
                           </div>
                         )}
-                        <div className="media-card-title">{m.title}</div>
-                        <div className="media-card-sub">{m.subtitle}</div>
+                        <div className="media-card-title">{t(m.title)}</div>
+                        <div className="media-card-sub">{t(m.subtitle)}</div>
                       </button>
                     ))}
                   </div>
@@ -359,6 +418,7 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
                     placeholder={t('Filtrer dans tes coups de cœur...')}
                   />
                 </div>
+                {sortSelect}
                 <button
                   className="primary-glass-btn"
                   onClick={() => handlePlayTracks(filteredFavorites, 0)}
@@ -402,7 +462,11 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
                 </button>
                 <button
                   className="primary-glass-btn"
-                  onClick={() => handlePlayPlaylist(selectedPlaylist.id, false)}
+                  onClick={() =>
+                    sortMode === 'default'
+                      ? handlePlayPlaylist(selectedPlaylist.id, false)
+                      : handlePlayTracks(sortedPlaylistTracks, 0)
+                  }
                 >
                   <Play size={15} fill="currentColor" />
                   <span>{t('Lire la playlist')}</span>
@@ -415,8 +479,9 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
                   <Shuffle size={14} />
                   <span>{t('Aléatoire')}</span>
                 </button>
+                {sortSelect}
               </div>
-              {renderTrackList(selectedPlaylistTracks, t('Chargement des pistes...'))}
+              {renderTrackList(sortedPlaylistTracks, t('Chargement des pistes...'))}
             </div>
           )}
 
@@ -529,4 +594,4 @@ export const LibraryDrawer: React.FC<LibraryDrawerProps> = ({
       </div>
     </aside>
   );
-};
+});
