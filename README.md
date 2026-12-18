@@ -27,25 +27,22 @@ Ten real-time WebGL scenes that take their colors from the album cover and move 
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/bg-lava.jpg" alt="Lava lamp" /><br/><b>Lava lamp</b> · <i>Lampe à lave</i></td>
-    <td align="center" width="33%"><img src="docs/bg-aurora.jpg" alt="Northern lights" /><br/><b>Northern lights</b> · <i>Aurore boréale</i></td>
-    <td align="center" width="33%"><img src="docs/bg-synth.jpg" alt="Synthwave" /><br/><b>Synthwave</b></td>
+    <td align="center" width="20%"><img src="docs/bg-lava.jpg" alt="Lava lamp" /><br/><b>Lava lamp</b><br/><i>Lampe à lave</i></td>
+    <td align="center" width="20%"><img src="docs/bg-aurora.jpg" alt="Northern lights" /><br/><b>Northern lights</b><br/><i>Aurore boréale</i></td>
+    <td align="center" width="20%"><img src="docs/bg-synth.jpg" alt="Synthwave" /><br/><b>Synthwave</b><br/>&nbsp;</td>
+    <td align="center" width="20%"><img src="docs/bg-ocean.jpg" alt="Night ocean" /><br/><b>Night ocean</b><br/><i>Océan de nuit</i></td>
+    <td align="center" width="20%"><img src="docs/bg-rain.jpg" alt="Rain" /><br/><b>Rain</b><br/><i>Pluie</i></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/bg-ocean.jpg" alt="Night ocean" /><br/><b>Night ocean</b> · <i>Océan de nuit</i></td>
-    <td align="center"><img src="docs/bg-rain.jpg" alt="Rain" /><br/><b>Rain</b> · <i>Pluie</i></td>
-    <td align="center"><img src="docs/bg-halo.jpg" alt="Halo" /><br/><b>Halo</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/bg-bokeh.jpg" alt="Bokeh" /><br/><b>Bokeh</b></td>
-    <td align="center"><img src="docs/bg-dunes.jpg" alt="Waves" /><br/><b>Waves</b> · <i>Ondulations</i></td>
-    <td align="center"><img src="docs/bg-mesh.jpg" alt="Gradient" /><br/><b>Gradient</b> · <i>Dégradé</i></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/bg-mist.jpg" alt="Mist" /><br/><b>Mist</b> · <i>Brume</i></td>
-    <td colspan="2" align="center"><sub>Mist is the quiet one for the office.<br/><i>Brume est le fond discret pour le bureau.</i></sub></td>
+    <td align="center" width="20%"><img src="docs/bg-halo.jpg" alt="Halo" /><br/><b>Halo</b><br/>&nbsp;</td>
+    <td align="center" width="20%"><img src="docs/bg-bokeh.jpg" alt="Bokeh" /><br/><b>Bokeh</b><br/>&nbsp;</td>
+    <td align="center" width="20%"><img src="docs/bg-dunes.jpg" alt="Waves" /><br/><b>Waves</b><br/><i>Ondulations</i></td>
+    <td align="center" width="20%"><img src="docs/bg-mesh.jpg" alt="Gradient" /><br/><b>Gradient</b><br/><i>Dégradé</i></td>
+    <td align="center" width="20%"><img src="docs/bg-mist.jpg" alt="Mist" /><br/><b>Mist</b><br/><i>Brume</i></td>
   </tr>
 </table>
+
+<sub>Mist is the quiet one for the office. · <i>Brume est le fond discret pour le bureau.</i></sub>
 
 ---
 
