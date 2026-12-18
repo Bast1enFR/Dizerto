@@ -8,4 +8,5 @@
 - Sleep timer, resume, track radio, listening stats, bass boost / Minuteur, reprise, radio d'un titre, stats d'écoute, bass boost
 - English / Français
 
+Free software under GPL-3.0. / Logiciel libre sous GPL-3.0.
 Not affiliated with Deezer. / Non affilié à Deezer.

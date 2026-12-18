@@ -303,14 +303,29 @@ public sealed class MainForm : Form
         }
     }
 
+    private static readonly Lazy<string> _appDataDir = new(() =>
+    {
+        var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var dir = Path.Combine(root, "Dizerto");
+        var old = Path.Combine(root, "Deezerto");
+        // Reprend le dossier de l'ancien nom ; s'il est verrouillé, on le garde tel quel
+        if (!Directory.Exists(dir) && Directory.Exists(old))
+        {
+            try { Directory.Move(old, dir); }
+            catch { return old; }
+        }
+        return dir;
+    });
+
+    private static string AppDataDir => _appDataDir.Value;
+
     private static string ResolveUserDataFolder()
     {
         try
         {
-            var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            if (!string.IsNullOrWhiteSpace(localAppData))
+            if (!string.IsNullOrWhiteSpace(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)))
             {
-                var path = Path.Combine(localAppData, "Deezerto", "WebView2Data");
+                var path = Path.Combine(AppDataDir, "WebView2Data");
                 Directory.CreateDirectory(path);
                 return path;
             }
@@ -676,8 +691,7 @@ public sealed class MainForm : Form
         base.WndProc(ref m);
     }
 
-    private static string WindowFile =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Deezerto", "window.json");
+    private static string WindowFile => Path.Combine(AppDataDir, "window.json");
 
     private sealed record SavedWindow(int X, int Y, int W, int H, bool Maximized);
 

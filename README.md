@@ -1,139 +1,174 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="96" alt="Dizerto logo" />
+
 # Dizerto
 
-**English** · [Français](#français)
+**Your Deezer music, with backgrounds that dance to it.**<br/>
+*Ta musique Deezer, avec des fonds qui dansent dessus.*
 
-A Windows music player for your Deezer account, with animated backgrounds that move with the music.
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![React](https://img.shields.io/badge/React-WebGL2-61DAFB?logo=react&logoColor=black)
 
-Dizerto is not affiliated with or endorsed by Deezer. It runs on top of the Deezer website and may stop working if Deezer changes its site.
+[**⬇ Download / Télécharger**](../../releases/latest)
 
-## Download
+[English](#english) · [Français](#français)
 
-1. Get the latest `Dizerto-vX.Y.Z-win-x64.zip` from [Releases](../../releases).
-2. Unzip it anywhere and run `Dizerto.exe`.
+<img src="docs/hero.jpg" alt="Dizerto playing a track over the lava lamp background" width="100%" />
 
-Requirements: Windows 10 (version 2004 or later) or Windows 11, and the Microsoft Edge WebView2 Runtime (already installed on Windows 11). You also need a Deezer account.
+</div>
 
-## First launch
+## 🎨 Backgrounds · Fonds animés
 
-1. Click **Sign in to Deezer**. The official Deezer sign-in page opens.
-2. Sign in as usual. Your session is stored on your PC in `%LOCALAPPDATA%\Deezerto\WebView2Data`.
-3. The app switches back by itself and loads your favorites, playlists, albums and Flow.
+Ten real-time WebGL scenes that take their colors from the album cover and move with the bass, the kicks and the tempo.<br/>
+*Dix scènes WebGL en temps réel qui prennent les couleurs de la pochette et bougent avec les basses, les kicks et le tempo.*
 
-## Features
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/bg-lava.jpg" alt="Lava lamp" /><br/><b>Lava lamp</b> · <i>Lampe à lave</i></td>
+    <td align="center" width="33%"><img src="docs/bg-aurora.jpg" alt="Northern lights" /><br/><b>Northern lights</b> · <i>Aurore boréale</i></td>
+    <td align="center" width="33%"><img src="docs/bg-synth.jpg" alt="Synthwave" /><br/><b>Synthwave</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/bg-ocean.jpg" alt="Night ocean" /><br/><b>Night ocean</b> · <i>Océan de nuit</i></td>
+    <td align="center"><img src="docs/bg-rain.jpg" alt="Rain" /><br/><b>Rain</b> · <i>Pluie</i></td>
+    <td align="center"><img src="docs/bg-halo.jpg" alt="Halo" /><br/><b>Halo</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/bg-bokeh.jpg" alt="Bokeh" /><br/><b>Bokeh</b></td>
+    <td align="center"><img src="docs/bg-dunes.jpg" alt="Waves" /><br/><b>Waves</b> · <i>Ondulations</i></td>
+    <td align="center"><img src="docs/bg-mesh.jpg" alt="Gradient" /><br/><b>Gradient</b> · <i>Dégradé</i></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/bg-mist.jpg" alt="Mist" /><br/><b>Mist</b> · <i>Brume</i></td>
+    <td colspan="2" align="center"><sub>Mist is the quiet one for the office.<br/><i>Brume est le fond discret pour le bureau.</i></sub></td>
+  </tr>
+</table>
 
-**Backgrounds** (✨ menu). There are 10 backgrounds: Lava lamp, Gradient, Halo, Northern lights, Waves, Bokeh, Rain, Night ocean, Synthwave and Mist. Mist is the quiet one for the office. Colors come from the album cover.
-- Audio reactivity from 0 % (calm, no reaction to the sound) to 250 %.
-- Background brightness, and automatic background change (on every track, or by mood).
-- The detected tempo (BPM) makes the background pulse on the beat.
-- Power saving runs at 30 fps, either always or only on battery.
+---
 
-**Listening**
-- Windows media panel and keyboard media keys.
-- Tray icon. Closing the window keeps the music playing (you can turn this off).
-- Mini player: a small always-on-top window.
-- Sleep timer: 15 to 90 min or end of track, with a fade-out.
-- Resume where you left off, and start a radio from the current track.
-- Listening stats: today, this week, this month, top artists and tracks.
-- Bass boost.
-- Synced lyrics (Deezer, then LRCLIB) and a karaoke mode where the current line fills up as it is sung.
-- French or English interface (✨ menu → Display → Language).
+## English
 
-## Keyboard shortcuts
+### ✨ Highlights
 
-| Key | Action |
-|---|---|
-| `Space` | Play / pause |
-| `B` | Library |
-| `L` | Lyrics |
-| `K` | Karaoke |
-| `Z` / `Esc` | Hidden mode (only the background stays) |
-| `Ctrl + K` | Search |
-| `F11` | Full screen |
-| `←` / `→` | Back / forward 5 seconds |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/karaoke.jpg" alt="Karaoke mode" /></td>
+    <td width="50%"><img src="docs/settings.jpg" alt="Background settings" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Karaoke</b>: synced lyrics fill up as they are sung</td>
+    <td align="center"><b>Settings</b>: background, reactivity, sound, language</td>
+  </tr>
+  <tr>
+    <td><img src="docs/stats.jpg" alt="Listening stats" /></td>
+    <td align="center"><img src="docs/mini.png" alt="Mini player" /><br/><br/><b>Mini player</b>: always on top, in a corner of the screen</td>
+  </tr>
+  <tr>
+    <td align="center"><b>My listening</b>: time listened, top artists and tracks</td>
+    <td></td>
+  </tr>
+</table>
 
-## Build from source
+- 🎵 **Your whole Deezer library**: Flow, favorites, playlists, albums, search, queue, HiFi.
+- 🌈 **10 backgrounds** that follow the music. Reactivity goes from 0 % (calm) to 250 %. The background can change by itself on each track or with the mood.
+- 🎤 **Synced lyrics and karaoke**, from Deezer, then LRCLIB.
+- 🪟 **Feels like a real Windows app**: media keys, Windows media panel, tray icon, mini player. It keeps playing when you close the window.
+- 🌙 **Sleep timer** with a fade-out, **resume** where you left off, **radio** from any track, **bass boost**.
+- 🔋 **Office-friendly**: power saving at 30 fps on battery, a quiet background, adjustable brightness.
+- 🇬🇧 🇫🇷 **English and French** interface.
+
+### ⬇ Install
+
+1. Download `Dizerto-vX.Y.Z-win-x64.zip` from the [latest release](../../releases/latest).
+2. Unzip it anywhere and run **`Dizerto.exe`**. No installer is needed.
+3. Click **Sign in to Deezer** and sign in on the official Deezer page. The app switches back by itself.
+
+Requirements: Windows 10 (2004+) or Windows 11, the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (already on Windows 11), and a Deezer account.
+Your session and settings stay on your PC, in `%LOCALAPPDATA%\Dizerto`.
+
+### ⌨ Shortcuts
+
+| Key | Action | Key | Action |
+|---|---|---|---|
+| `Space` | Play / pause | `K` | Karaoke |
+| `←` `→` | −5 s / +5 s | `Z` / `Esc` | Hidden mode: only the background stays |
+| `B` | Library | `Ctrl + K` | Search |
+| `L` | Lyrics | `F11` | Full screen |
+
+### 🛠 Build from source
 
 You need the .NET 10 SDK, Node.js 22 and pnpm.
 
-```
-cd ui
-pnpm install
-pnpm run build
-cd ..
-dotnet build src/Deezerto.App -c Release
+```bash
+cd ui && pnpm install && pnpm run build && cd ..
+dotnet run --project src/Deezerto.App -c Release
 ```
 
-Or double-click `Lancer-Deezerto.bat`. The UI build writes to `src/Deezerto.App/wwwroot`.
+`Lancer-Dizerto.bat` builds and starts the app in one click. Pushing a `v*` tag publishes a release through GitHub Actions.
 
-Stack: .NET 10 WinForms + WebView2, WASAPI loopback capture with FFT (NAudio), and a React + Vite + WebGL2 interface.
+**How it works:** a .NET 10 WinForms window hosts two WebView2 views: the Deezer web player, hidden, and the React interface on top. The sound is captured with WASAPI loopback, analyzed by FFT (NAudio) and sent about 60 times per second to the WebGL2 shaders.
+
+### 📜 License
+
+Dizerto is free software under the **[GNU GPL v3](LICENSE)**. You can use, study, share and modify it for free. Any copy or modified version you share must stay under GPL-3.0, include its source code and keep the original credit. Nobody can turn it into closed software.
+
+Copyright © 2026 Bast1enFR.
+
+> Dizerto is not affiliated with, endorsed by or connected to Deezer. "Deezer" is a trademark of its owner. Dizerto runs on top of the Deezer website and may stop working if Deezer changes it.
 
 ---
 
 ## Français
 
-[English](#dizerto) · **Français**
+### ✨ En bref
 
-Un lecteur de musique Windows pour ton compte Deezer, avec des fonds animés qui bougent avec la musique.
+- 🎵 **Toute ta bibliothèque Deezer** : Flow, coups de cœur, playlists, albums, recherche, file d'attente, HiFi.
+- 🌈 **10 fonds animés** qui suivent la musique. La réactivité va de 0 % (calme) à 250 %. Le fond peut changer tout seul à chaque titre ou selon l'ambiance.
+- 🎤 **Paroles synchronisées et karaoké** : la ligne se remplit pendant le chant (Deezer, puis LRCLIB).
+- 🪟 **Une vraie app Windows** : touches multimédia, panneau média de Windows, icône dans la zone de notification, mini-lecteur. La musique continue quand tu fermes la fenêtre.
+- 🌙 **Minuteur de sommeil** avec baisse du volume, **reprise** là où tu t'étais arrêté, **radio** à partir d'un titre, **bass boost**.
+- 📊 **Mes écoutes** : temps d'écoute, artistes et titres du mois, écoutés récemment.
+- 🔋 **Pensé pour le bureau** : mode économie à 30 i/s sur batterie, fond discret, luminosité réglable.
+- 🇫🇷 🇬🇧 Interface **en français ou en anglais** (menu ✨ → Affichage → Langue).
 
-Dizerto n'est ni affilié à Deezer ni soutenu par Deezer. Il passe par le site web de Deezer et peut cesser de marcher si Deezer change son site.
+### ⬇ Installer
 
-## Télécharger
+1. Télécharge `Dizerto-vX.Y.Z-win-x64.zip` dans la [dernière release](../../releases/latest).
+2. Dézippe-le où tu veux et lance **`Dizerto.exe`**. Rien à installer.
+3. Clique sur **Se connecter à Deezer** et connecte-toi sur la page officielle de Deezer. L'app revient toute seule.
 
-1. Prends le dernier `Dizerto-vX.Y.Z-win-x64.zip` dans les [Releases](../../releases).
-2. Dézippe-le où tu veux et lance `Dizerto.exe`.
+Il faut Windows 10 (2004+) ou Windows 11, le [runtime WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) (déjà présent sur Windows 11) et un compte Deezer.
+Ta session et tes réglages restent sur ton PC, dans `%LOCALAPPDATA%\Dizerto`.
 
-Il faut Windows 10 (version 2004 ou plus récente) ou Windows 11, et le runtime Microsoft Edge WebView2 (déjà présent sur Windows 11). Il faut aussi un compte Deezer.
+### ⌨ Raccourcis
 
-## Premier lancement
+| Touche | Action | Touche | Action |
+|---|---|---|---|
+| `Espace` | Lecture / pause | `K` | Karaoké |
+| `←` `→` | −5 s / +5 s | `Z` / `Échap` | Mode caché : seul le fond reste |
+| `B` | Bibliothèque | `Ctrl + K` | Recherche |
+| `L` | Paroles | `F11` | Plein écran |
 
-1. Clique sur **Se connecter à Deezer**. La page de connexion officielle de Deezer s'ouvre.
-2. Connecte-toi comme d'habitude. Ta session reste sur ton PC, dans `%LOCALAPPDATA%\Deezerto\WebView2Data`.
-3. L'app revient toute seule et charge tes coups de cœur, tes playlists, tes albums et ton Flow.
-
-## Fonctions
-
-**Fonds animés** (menu ✨). Il y a 10 fonds : Lampe à lave, Dégradé, Halo, Aurore boréale, Ondulations, Bokeh, Pluie, Océan de nuit, Synthwave et Brume. Brume est le fond discret pour le bureau. Les couleurs viennent de la pochette.
-- Réactivité de 0 % (fond calme, sans réaction au son) à 250 %.
-- Luminosité du fond, et changement de fond automatique (à chaque titre, ou selon l'ambiance).
-- Le tempo détecté (BPM) fait respirer le fond sur le temps.
-- Le mode économie tourne à 30 images par seconde, toujours ou seulement sur batterie.
-
-**Écoute**
-- Panneau média de Windows et touches multimédia du clavier.
-- Icône dans la zone de notification. Fermer la fenêtre laisse la musique tourner (désactivable).
-- Mini-lecteur : petite fenêtre toujours au premier plan.
-- Minuteur de sommeil : 15 à 90 min ou fin du titre, avec baisse progressive du volume.
-- Reprise là où tu t'étais arrêté, et radio à partir du titre en cours.
-- Mes écoutes : aujourd'hui, la semaine, le mois, artistes et titres du mois.
-- Bass boost.
-- Paroles synchronisées (Deezer, puis LRCLIB), et un mode karaoké où la ligne en cours se remplit pendant le chant.
-- Interface en français ou en anglais (menu ✨ → Affichage → Langue).
-
-## Raccourcis clavier
-
-| Touche | Action |
-|---|---|
-| `Espace` | Lecture / pause |
-| `B` | Bibliothèque |
-| `L` | Paroles |
-| `K` | Karaoké |
-| `Z` / `Échap` | Mode caché (seul le fond reste) |
-| `Ctrl + K` | Recherche |
-| `F11` | Plein écran |
-| `←` / `→` | Reculer / avancer de 5 secondes |
-
-## Compiler soi-même
+### 🛠 Compiler soi-même
 
 Il faut le SDK .NET 10, Node.js 22 et pnpm.
 
-```
-cd ui
-pnpm install
-pnpm run build
-cd ..
-dotnet build src/Deezerto.App -c Release
+```bash
+cd ui && pnpm install && pnpm run build && cd ..
+dotnet run --project src/Deezerto.App -c Release
 ```
 
-Ou double-clique sur `Lancer-Deezerto.bat`. La compilation de l'interface écrit dans `src/Deezerto.App/wwwroot`.
+`Lancer-Dizerto.bat` compile et lance l'app en un clic. Pousser un tag `v*` publie une release via GitHub Actions.
 
-Technique : .NET 10 WinForms + WebView2, capture audio WASAPI en boucle avec FFT (NAudio), interface React + Vite + WebGL2.
+**Comment ça marche :** une fenêtre .NET 10 WinForms contient deux vues WebView2 : le lecteur web de Deezer, caché, et l'interface React par-dessus. Le son est capté en boucle WASAPI, analysé par FFT (NAudio) et envoyé environ 60 fois par seconde aux shaders WebGL2.
+
+### 📜 Licence
+
+Dizerto est un logiciel libre sous **[licence GNU GPL v3](LICENSE)**. Tu peux l'utiliser, l'étudier, le partager et le modifier gratuitement. Toute copie ou version modifiée partagée doit rester sous GPL-3.0, avec son code source et le crédit d'origine. Personne ne peut en faire un logiciel fermé.
+
+Copyright © 2026 Bast1enFR.
+
+> Dizerto n'est ni affilié à Deezer, ni soutenu par Deezer. « Deezer » est une marque de son propriétaire. Dizerto passe par le site web de Deezer et peut cesser de marcher si Deezer le change.
